@@ -6,7 +6,7 @@
 
 ![十八のコーナーの水槽](docs/img/halls.jpg)
 
-![館内を歩いて、水槽から水槽へ進む](docs/img/aruku.gif)
+![クジラの海、夜の森、サンゴ礁、干潟の前を歩き、海のトンネルへ入る](docs/img/aruku.gif)
 
 ![海のトンネルを歩いて抜ける](docs/img/tunnel.gif)
 

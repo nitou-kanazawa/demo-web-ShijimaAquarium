@@ -2,6 +2,8 @@
 
 `npm run dev` を動かしたまま、別の窓で上から順に使います。Chrome と ffmpeg が要ります。
 
+館内の動画（`stroll-film`・`tunnel-film`・`whale-film`・`op`）と `more-shots.mjs hall` は、配布版で撮れます。`npm start` を動かし、`BASE=http://localhost:5180/` を付けます。
+
 | 命令 | 出来るもの |
 | --- | --- |
 | `node docs/figures/shots.mjs` | 無地の台で撮った途中の姿と、動きの記録（`tmp/`） |
