@@ -9,6 +9,7 @@
 | `node docs/figures/tech.mjs` | 作り方の図すべて（`docs/img/`） |
 | `bash docs/figures/gif.sh` | 蛇の跡と、トカゲの走りの GIF |
 | `node docs/figures/overview.mjs` | しくみの図 |
+| `node docs/figures/code.mjs` | コードの設計の図 4 枚（開発サーバーは要らない） |
 | `node docs/figures/grid.mjs 出力.jpg 画像8枚` | 八種を並べた絵 |
 | `node docs/figures/life.mjs 出力.jpg 画像=名前 ...` | 生きものを並べた絵。画像は `node tools/life.mjs` で撮る |
 | `node docs/figures/two.mjs 出力.jpg 画像=名前 ...` | 2 列に並べた絵（川の全景と区間） |
