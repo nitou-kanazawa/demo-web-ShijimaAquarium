@@ -25,9 +25,11 @@
 | `node docs/figures/tunnel-shots.mjs` | 海のトンネルの途中の絵（`docs/figures/tmp/`）と、館内図の写真 |
 | `node docs/figures/whale-film.mjs kesu` | 閉館後とクジラの場面。`mado`・`yoru`・`haha`・`ko`・`uta`・`tobu`・`ue` も録ってから、`join` で動画と GIF にする |
 | `node docs/figures/whale-shots.mjs` | クジラの体が出来るまでの四枚 |
+| `node docs/figures/tako-shots.mjs` | タコの皮膚ができるまでと、狩りの流れの絵。館内図の絵も |
+| `node docs/figures/tako-film.mjs` | タコの動画と GIF |
 | `node docs/figures/deep-film.mjs mae` | 窓の奥行きの前後。`ato` も録ってから、`join` で動画と GIF にする |
 | `node docs/figures/deep-shots.mjs` | 窓を立体に組み立てる途中の四枚 |
-| `node docs/figures/tiles.mjs` | 十八のコーナーを並べた絵 |
+| `node docs/figures/tiles.mjs` | 十九のコーナーを並べた絵 |
 | `bash docs/figures/polar-film.sh` | 南極の海の動画と GIF |
 | `bash docs/figures/two-film.sh` | 川辺と、小さな海の部屋の動画と GIF |
 | `node docs/figures/steps.mjs` | コーナーを組み立てる四段階の絵 |

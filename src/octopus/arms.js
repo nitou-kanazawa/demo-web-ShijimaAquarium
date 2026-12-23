@@ -11,7 +11,7 @@ export class Ground{ constructor(h,{glass,W,D}){this.h=h;this.glass=glass;this.W
   put(p,l){ let o;for(let i=0;i<3;i++){o=this.near(p.x,p.y,p.z,this.b||0);p.addScaledVector(o.n,clamp(l-o.d,-.012,.016));}if(o.g)p.y=Math.max(p.y,this.h(p.x,p.z)+l);p.x=clamp(p.x,-this.W/2+.02,this.W/2-.02);p.z=Math.max(p.z,-this.D/2+.02);return o; } }
 const arr=()=>new Float32Array(NN*3);
 export class Arms{
-  constructor(B,env,seed=1){ this.B=B;this.env=env;this.R=rng(seed*131+7);this.t=0;this.a=B.arms.map((b,k)=>({k,b,p:b.P,q:arr(),n:b.N,g:arr(),gn:arr(),f:arr(),fn:arr(),o:arr(),on:arr(),m:arr(),mn:arr(),tr:1,dur:1,stiff:1,mode:'foot',al:.3,base:new V(),dir:new V(),at:new V(),sd:k<4?1:-1,seed:this.R(),hold:0,wig:.3,cool:this.R()*1.5,tw:0,opt:{}})); this.free=0;this.first=true;this.busy=0; }
+  constructor(B,env,seed=1){ this.B=B;this.env=env;this.R=rng(seed*131+7);this.t=0;this.a=B.arms.map((b,k)=>({k,b,p:arr(),q:arr(),n:b.N,g:arr(),gn:arr(),f:arr(),fn:arr(),o:arr(),on:arr(),m:arr(),mn:arr(),tr:1,dur:1,stiff:1,mode:'foot',al:.3,base:new V(),dir:new V(),at:new V(),sd:k<4?1:-1,seed:this.R(),hold:0,wig:.3,cool:this.R()*1.5,tw:0,opt:{}})); this.free=0;this.first=true;this.busy=0; }
   // 腕の付け根と、まっすぐ外へ向かう向き
   root(a){ const {O,A,F,X}=this.B,c=Math.sin(a.b.th),d=Math.cos(a.b.th);a.dir.set(0,0,0).addScaledVector(X,c).addScaledVector(F,d);a.base.copy(O).addScaledVector(a.dir,RC);return a; }
   // 面に沿って、腕1本ぶんの道を引く。az=出ていく向き（面の上のベクトル） curl=先の巻き bend=全体の曲がり wave=うねり
@@ -21,7 +21,7 @@ export class Arms{
   // 空中で丸めた形（踏みかえの途中・水の中）。dir=向き c=巻きの強さ
   coil(a,dir,up,{c=1,rise=.5,lead,sprd=0}={},P=a.m,N=a.mn){ this.root(a);_p.copy(a.base);if(lead)_p.add(lead);_t.copy(dir).addScaledVector(up,rise).normalize();_r.crossVectors(_t,up);if(_r.lengthSq()<1e-6)_r.copy(this.B.X);_r.normalize(); const y=(a.seed-.5)*.9; _r.applyAxisAngle(_t,y); for(let i=0;i<NN;i++){const s=SN[i];if(i){const k=-c*(3+30*Math.pow(s,1.6))*(s>.16?1:.4);_t.applyAxisAngle(_r,k*SEG[i]);_p.addScaledVector(_t,SEG[i]);} P[i*3]=_p.x;P[i*3+1]=_p.y;P[i*3+2]=_p.z;_n.crossVectors(_r,_t).normalize();if(!i&&_n.dot(up)<0)a.cs=-1;else if(!i)a.cs=1;N[i*3]=_n.x*a.cs;N[i*3+1]=_n.y*a.cs;N[i*3+2]=_n.z*a.cs;} }
   // 新しい場所へ踏みかえる
-  step(a,dir,o={},dur=1.1){ a.o.set(a.p);a.on.set(a.n);a.opt=o;a.want=(a.want||new V()).copy(dir);this.lay(a,dir,o); this.env.near(a.base.x,a.base.y,a.base.z);_u.copy(this.env.o.n); this.coil(a,_g.copy(dir).normalize(),_u,{c:o.c??.55,rise:o.rise??.30,lead:o.lead}); a.at.copy(a.base);if(o.lead)a.at.add(o.lead);a.tr=0;a.dur=dur;a.mode='foot';a.cool=.25+this.R()*.5; }
+  step(a,dir,o={},dur=1.1){ a.o.set(a.p);a.on.set(a.n);a.opt=o;a.want=(a.want||new V()).copy(dir);this.lay(a,dir,o); this.env.near(a.base.x,a.base.y,a.base.z);_u.copy(this.env.o.n); this.coil(a,_g.copy(dir).normalize(),_u,{c:o.c??.55,rise:o.rise??.30,lead:o.lead}); for(let i=0;i<NN;i++){const j=i*3,h=.050*Math.sin(Math.min(1,SN[i]*1.6)*2.6),w=o.fly??.42;for(let m=0;m<3;m++)a.m[j+m]=lerp((a.o[j+m]+a.f[j+m])*.5+_u.getComponent(m)*h,a.m[j+m],w);} a.at.copy(a.base);if(o.lead)a.at.add(o.lead);a.tr=0;a.dur=dur;a.mode='foot';a.cool=.25+this.R()*.5; }
   // 床を離れた姿。fn(a,i,s,p,n) が形を決める
   float(a,fn,stiff=1){ a.mode='free';a.fn2=fn;a.stiff=stiff; }
   update(dt){ const {env:E,B}=this,h=Math.min(dt,.034);this.t+=h;const t=this.t; this.busy=0;
@@ -34,7 +34,7 @@ export class Arms{
       if(a.mode==='foot'){let m=1;while(SN[m]<S0)m++;const M=m*3;_m.set(g[M],g[M+1],g[M+2]);_g.set(g[M+3]-g[M],g[M+4]-g[M+1],g[M+5]-g[M+2]).normalize();const K=_m.distanceTo(a.base); for(let i=0;i<m;i++){const u=SN[i]/SN[m],u2=u*u,u3=u2*u,A=2*u3-3*u2+1,b=u3-2*u2+u,c=-2*u3+3*u2,d=u3-u2,j=i*3;for(let z=0;z<3;z++)g[j+z]=A*a.base.getComponent(z)+b*K*a.d0.getComponent(z)+c*_m.getComponent(z)+d*K*_g.getComponent(z);const w=smooth(.0,.8,u);for(let z=0;z<3;z++)gn[j+z]=lerp(_u.getComponent(z),gn[j+z],w);} }
       if(this.first){p.set(g);q.set(g);n.set(gn);} 
       // 物理
-      const dr=Math.exp(-(a.mode==='free'?2.6:5.0)*h),gr=(a.mode==='free'?.25:.9)*h*h; for(let i=2;i<NN;i++){const j=i*3,s=SN[i],k=1-Math.exp(-(a.tr<1?13:a.mode==='free'?lerp(11,4.5,s)*a.stiff:lerp(10,6,s))*h);for(let m=0;m<3;m++){const x=p[j+m],v=(x-q[j+m])*dr;q[j+m]=x;p[j+m]=x+v*.86+(g[j+m]-x)*k;}p[j+1]-=gr;} for(let m=0;m<3;m++){q[m]=p[m]=a.base.getComponent(m);q[3+m]=p[3+m]=a.base.getComponent(m)+a.d0.getComponent(m)*SEG[1];} }
+      const dr=Math.exp(-(a.mode==='free'?2.6:5.0)*h),gr=(a.mode==='free'?.25:.9)*h*h; const vk=a.mode==="foot"&&a.tr>=1?.45:.86;for(let i=2;i<NN;i++){const j=i*3,s=SN[i],k=1-Math.exp(-(a.tr<1?13:a.mode==='free'?lerp(11,4.5,s)*a.stiff:lerp(10,6,s))*h);for(let m=0;m<3;m++){const x=p[j+m],v=(x-q[j+m])*dr;q[j+m]=x;p[j+m]=x+v*vk+(g[j+m]-x)*k;}p[j+1]-=gr;} for(let m=0;m<3;m++){q[m]=p[m]=a.base.getComponent(m);q[3+m]=p[3+m]=a.base.getComponent(m)+a.d0.getComponent(m)*SEG[1];} }
     // 腕どうしの押し合い
     for(let k=0;k<8;k++)for(let l=k+1;l<8;l++){const P=this.a[k].p,Q=this.a[l].p; for(let i=6;i<NN;i++){const x=P[i*3],y=P[i*3+1],z=P[i*3+2],ri=RR[i];for(let j=6;j<NN;j++){const J=j*3,dx=x-Q[J],dz=z-Q[J+2];if(dx>.032||dx<-.032||dz>.032||dz<-.032)continue;const dy=y-Q[J+1],m=(ri+RR[j])*.80,d2=dx*dx+dy*dy+dz*dz;if(d2>m*m)continue;const d=Math.sqrt(d2)||1e-5,c=(m-d)/d*.28,up=(ri<RR[j]?1:-1)*(m-d)*.22;P[i*3]+=dx*c;P[i*3+1]+=dy*c+Math.max(0,up);P[i*3+2]+=dz*c;Q[J]-=dx*c;Q[J+1]-=dy*c-Math.max(0,-up);Q[J+2]-=dz*c;}}}
     for(const a of this.a){ const {p,n,gn,b}=a; for(let it=0;it<3;it++)for(let i=2;i<NN;i++){const j=i*3,o=j-3,dx=p[j]-p[o],dy=p[j+1]-p[o+1],dz=p[j+2]-p[o+2],d=Math.hypot(dx,dy,dz)||1e-6,L=clamp(d,SEG[i]*.86,SEG[i]*1.22),c=(L-d)/d,w=i<3?0:.35;p[j]+=dx*c*(1-w);p[j+1]+=dy*c*(1-w);p[j+2]+=dz*c*(1-w);p[o]-=dx*c*w;p[o+1]-=dy*c*w;p[o+2]-=dz*c*w;}
@@ -42,6 +42,8 @@ export class Arms{
       // 背中側の向き：ねらいへ、ゆっくり寄せる。根元は体に合わせる
       const kn=this.first?1:1-Math.exp(-7*h); for(let i=0;i<NN;i++){const j=i*3;let x=n[j]+(gn[j]-n[j])*kn,y=n[j+1]+(gn[j+1]-n[j+1])*kn,z=n[j+2]+(gn[j+2]-n[j+2])*kn;if(i<2){_u.copy(B.A).addScaledVector(a.d0,-B.A.dot(a.d0));if(_u.lengthSq()<.01)_u.copy(a.dir);_u.normalize();x=_u.x;y=_u.y;z=_u.z;}const l=Math.hypot(x,y,z);if(l>.05){n[j]=x/l;n[j+1]=y/l;n[j+2]=z/l;}}
       // 太さ：縮めば太く、伸びれば細く。力の波が、ときどき腕を通る
-      for(let i=1;i<NN;i++){const j=i*3,o=j-3,d=Math.hypot(p[j]-p[o],p[j+1]-p[o+1],p[j+2]-p[o+2]),w=.055*Math.sin(SN[i]*17-t*2.1+a.seed*20)*smooth(.02,.2,SN[i])*(a.tr<1?1.6:.6);b.fat[i]+=(clamp(Math.sqrt(SEG[i]/Math.max(d,1e-5)),.86,1.14)+w-b.fat[i])*(this.first?1:.22);} b.fat[0]=1; }
+      for(let i=1;i<NN;i++){const j=i*3,o=j-3,d=Math.hypot(p[j]-p[o],p[j+1]-p[o+1],p[j+2]-p[o+2]),w=.055*Math.sin(SN[i]*17-t*2.1+a.seed*20)*smooth(.02,.2,SN[i])*(a.tr<1?1.6:.6);b.fat[i]+=(clamp(Math.sqrt(SEG[i]/Math.max(d,1e-5)),.86,1.14)+w-b.fat[i])*(this.first?1:.22);} b.fat[0]=1;
+      // 描く位置：大きな動きにはそのまま付いていき、触れ合う所の細かな震えだけをならす
+      const D=b.P;for(let i=0;i<NN;i++){const j=i*3,x=p[j]-D[j],y=p[j+1]-D[j+1],z=p[j+2]-D[j+2],d=Math.hypot(x,y,z),k=this.first||i<2?1:Math.min(1-Math.exp(-(5+d*2600)*h),lerp(2.2,3.2,SN[i])*h/Math.max(d,1e-6));D[j]+=x*k;D[j+1]+=y*k;D[j+2]+=z*k;} }
     this.first=false; }
 }

@@ -4,7 +4,7 @@
 
 コードがこう分かれている理由は、[コードの設計](code.md)にあります。
 
-コーナーは「水と光」「地面と岩」「植物やサンゴ」「生きもの」の順に組み立てます。川と蛇をのぞく十六のコーナーは、同じ部品で出来ています。
+コーナーは「水と光」「地面と岩」「植物やサンゴ」「生きもの」の順に組み立てます。川と蛇をのぞく十七のコーナーは、同じ部品で出来ています。
 
 1. `src/hall/` に、コーナーのファイルを 1 つ作る（[reefhall.js](../src/hall/reefhall.js) が見本）
 2. [src/hall/index.js](../src/hall/index.js) の一覧に足す
@@ -51,6 +51,7 @@
 | ロウニンアジ、タマカイ、シロワニ、ノコギリエイ、マダラエイ | [tunnelfish.js](../src/hall/tunnelfish.js) | 動きは [tunnelmove.js](../src/hall/tunnelmove.js) |
 | ザトウクジラ | [whale.js](../src/hall/whale.js) | 動きは [whalemove.js](../src/hall/whalemove.js)、歌の並びは [song.js](../src/hall/song.js) |
 | ハシナガイルカ | [spinner.js](../src/hall/spinner.js) | 動きは [whalemove.js](../src/hall/whalemove.js) |
+| マダコ | [src/octopus/](../src/octopus/) | 形・皮膚・腕・暮らしを分けた。くわしくは[タコ](octopus.md) |
 | カワセミ、カルガモ、カメ、トンボ、サワガニ | [kawabelife.js](../src/hall/kawabelife.js) | 同じファイル |
 | クリオネなど、小さな海の八種 | [tiny.js](../src/hall/tiny.js) | 動きは [tinymove.js](../src/hall/tinymove.js) |
 
@@ -60,7 +61,7 @@
 
 ## 館内図と、歩ける館内
 
-![館内図と、十八のコーナー](img/lobby.jpg)
+![館内図と、十九のコーナー](img/lobby.jpg)
 
 二つとも、[src/plan.js](../src/plan.js) の間取りから出来ます。仕組みは[館内を歩く](building.md)にあります。
 

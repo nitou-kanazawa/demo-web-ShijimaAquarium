@@ -20,6 +20,7 @@ const MIX={
   yoru:{day:[['night',.30,9000],['cricket',.10,6000],['wind',.10,1400]],night:[['night',.24,7000],['nightbug',.10],['wind',.10,1200]],ground:'leaf',hum:.1},
   kodai:{day:[['sea',.06,520]],night:[['sea',.05,420]],ground:'water',hum:.6,drip:.1},
   tunnel:{day:[['stream',.07,280,.42],['sea',.035,380]],night:[['stream',.05,230,.4]],ground:'water',hum:.9,drip:.25},
+  takobeya:{day:[['stream',.06,320,.4],['sea',.025,380]],night:[['stream',.045,240,.4]],ground:'water',hum:.6,drip:.10},
   kujira:{day:[['stream',.07,280,.42],['sea',.03,360]],night:[['stream',.05,230,.4]],ground:'water',hum:.9,drip:.15},
   kelp:{day:[['sea',.13,1500]],night:[['sea',.11,1100]],ground:'water',hum:.35,drip:.3},
   higata:{day:[['sea',.05,900],['birds',.10,9000],['insect',.05,7000]],night:[['sea',.05,800],['nightbug',.09,7000],['frog2',.04,3500]],ground:'water',hum:.2,drip:.6},

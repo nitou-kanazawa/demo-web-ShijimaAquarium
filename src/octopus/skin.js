@@ -25,9 +25,11 @@ export const NOISE=/*glsl*/`float hq(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.
 #define ss smoothstep
 `;
 // 皮膚の状態。どれも、なめらかに動かしてよい
-export const skinState=()=>({uTone:{value:.52},uMott:{value:.75},uRed:{value:.45},uGreen:{value:.0},uRough:{value:.6},uWave:{value:new THREE.Vector4(0,0,0,0)},uPale:{value:0},uWeb:{value:0},uKey:{value:new THREE.Vector3(.2,.9,.3)},uKeyC:{value:new THREE.Color(1,1,1)},uSee:{value:0}});
+export const skinState=()=>({uTone:{value:.52},uMott:{value:.75},uRed:{value:.45},uGreen:{value:.0},uRough:{value:.6},uWave:{value:new THREE.Vector4(0,0,0,0)},uPale:{value:0},uWeb:{value:0},uKey:{value:new THREE.Vector3(.2,.9,.3)},uKeyC:{value:new THREE.Color(1,1,1)},uSee:{value:0},uInd:{value:new THREE.Vector3()},uCut:{value:Array.from({length:9},()=>new THREE.Vector4(9,9,9,0))},uCutD:{value:Array.from({length:9},()=>new THREE.Vector4(1,0,0,.001))}});
+// 個体のしるし：治った傷と、まだらの出かた。seed が変われば、別の一匹になる。B=体（広げた姿の頂点から、傷の場所をえらぶ）
+export function marks(U,B,R){ U.uInd.value.set(R()*40,R()*40,R()*40); const p=new THREE.Vector3(),n=new THREE.Vector3(),d=new THREE.Vector3(); U.uCut.value.forEach((c,i)=>{ const arm=i>4,o=(arm?Math.floor(R()*B.oB):B.oB+Math.floor(R()*(B.oF-B.oB)*.8))*3; p.fromArray(B.rest,o);n.fromArray(B.restN,o); if(arm&&n.y<.2)return; d.set(R()-.5,R()-.5,R()-.5).cross(n).normalize(); const l=arm?.003+R()*.005:.004+R()*R()*.016; c.set(p.x,p.y,p.z,l);U.uCutD.value[i].set(d.x,d.y,d.z,arm?.0011:.0009+R()*.0011); }); }
 // 色の決まり。P=広げた姿での場所 D=色素の濃さ
-export const PIGMENT=/*glsl*/`uniform sampler2D tNm,tDt;uniform float uTone,uMott,uRed,uGreen,uRough,uPale,uWeb,uSee;uniform vec4 uWave;uniform vec3 uKey,uKeyC;
+export const PIGMENT=/*glsl*/`uniform sampler2D tNm,tDt;uniform float uTone,uMott,uRed,uGreen,uRough,uPale,uWeb,uSee;uniform vec4 uWave,uCut[9],uCutD[9];uniform vec3 uKey,uKeyC,uInd;
 vec3 cover(vec3 k,vec3 F,float lod){vec3 r=mix(vec3(.10),vec3(.86),k);vec3 w=vec3(.05+lod*.5);return mix(ss(r+w,r-w,F)*ss(vec3(0.),vec3(.12),k),k,ss(.25,1.1,lod));}
 vec3 pigment(float D,vec3 F,float lod,float red,float green,vec3 under){ vec3 k=clamp(vec3(D*1.55+.12,D*1.35-.20+red*.35,D*1.30-.52),0.,1.); vec3 m=cover(k,F,lod); vec3 c=under; c=mix(c,mix(vec3(.50,.275,.075),vec3(.23,.24,.075),green),m.x*.80); c=mix(c,mix(vec3(.34,.075,.022),vec3(.17,.095,.030),green*.8),m.y*.84); c=mix(c,vec3(.040,.017,.012),m.z*.90); return c; }
 `;
@@ -43,17 +45,20 @@ export function skinMat(r,U,{id='octo'}={}){ const T=tiles(r),m=new THREE.MeshPh
       // 縮んだ所は、しわが深くなる。伸びた所は、なめらかになる
       float str=clamp(vSt,-.6,.9),sq=clamp(1.+str*1.5,.35,2.2); float smoothOral=mix(1.,.30,oral); gG=(G*.80*(.55+.6*uRough)*sq+G2*.95*uRough*mix(1.,.45,arm))*smoothOral*mix(1.,.45,vPt.w*arm);
       // 模様：大きなまだら → 区画ごとの濃さ → 溝
-      vec3 Pw=P+.010*(vec3(nq(P*60.),nq(P*60.+9.),nq(P*60.+17.))-.5); float m1=nq(Pw*30.+3.)*.52+nq(Pw*71.+7.)*.48,m2=nq(Pw*150.)*.55+nq(P*330.)*.45; float mo=ss(.30,.70,m1+.42*(m2-.5));
+      // 治った傷：細かなでこぼこが消えて、色の粒の少ない、白っぽいすじが残る
+      float cut=0.,rim=0.; vec3 Pj=P+.0009*(vec3(nq(P*420.),nq(P*420.+5.),nq(P*420.+11.))-.5); for(int i=0;i<9;i++){vec3 q=Pj-uCut[i].xyz;float l=uCut[i].w,t=clamp(dot(q,uCutD[i].xyz),-l,l),r=length(q-uCutD[i].xyz*t)/(uCutD[i].w*(1.15-.8*t*t/max(l*l,1e-8)));cut=max(cut,ss(1.1,.55,r));rim=max(rim,ss(2.4,1.2,r)*ss(.8,1.2,r));} gG*=1.-.8*cut;
+      vec3 Pw=P+uInd+.010*(vec3(nq(P*60.),nq(P*60.+9.),nq(P*60.+17.))-.5); float m1=nq(Pw*30.+3.)*.52+nq(Pw*71.+7.)*.48,m2=nq(Pw*150.)*.55+nq(P*330.)*.45; float mo=ss(.30,.70,m1+.42*(m2-.5));
       float net=ss(.40,.52,abs(nq(P*38.+20.)-.5)*2.+.25*(m2-.5)); // 網目
       float D=uTone+uMott*((mo-.5)*.62+(1.-net)*.20*0.+(n1.w-.5)*.34+(n2.w-.5)*.22)+n1.z*.14*uMott;
-      float white=ss(.70,.86,nq(Pw*52.+40.)+.30*(n1.w-.5)+.2*(m2-.5))*uMott; D-=white*.55;
+      // 傷の跡
+      float white=ss(.70,.86,nq(Pw*52.+40.)+.30*(n1.w-.5)+.2*(m2-.5))*uMott; D-=white*.55; D+=rim*.10;
       // 流れる色の波（uWave：位相・強さ・細かさ・腕まで届くか）
-      float wv=length(P.xz)*uWave.z-P.y*uWave.z*.8; D+=uWave.y*(.5+.5*sin(wv*6.283-uWave.x))*mix(1.,uWave.w,arm); D-=uPale*.9; D-=uWeb*arm*ss(.40,.05,s)*.9;
+      float wv=length(P.xz)*uWave.z-P.y*uWave.z*.8; D+=uWave.y*(.5+.5*sin(wv*6.283-uWave.x))*mix(1.,uWave.w,arm); D-=uPale*.9; D-=uWeb*arm*ss(.40,.05,s)*.9; D=mix(D,min(D,.0)+max(D,0.)*.30,cut);
       vec3 under=mix(vec3(.60,.52,.42),vec3(.70,.69,.62),white); under=mix(under,vec3(.40,.50,.47),.35*ss(.2,.75,n1.z)); // 溝には、青みがかった照り返し
       vec3 ora=vec3(.66,.47,.38)*(.82+.3*m2); D=mix(D,D*.35-.03,oral); D=mix(D,D*.55,fun*.6); under=mix(under,ora,oral);
       vec2 dA=uA*1.7,dB=uB*1.7,dC=uC*1.7; vec3 F=texture2D(tDt,dA).xyz*bw.x+texture2D(tDt,dB).xyz*bw.y+texture2D(tDt,dC).xyz*bw.z; { float mx=max(bw.x,max(bw.y,bw.z));F=mx==bw.x?texture2D(tDt,dA).xyz:mx==bw.y?texture2D(tDt,dB).xyz:texture2D(tDt,dC).xyz; } float lod=length(fwidth(Q))*1.7*75.*.5;
       vec3 c=pigment(max(D,0.),F,lod,uRed+.35*(m1-.5),uGreen*ss(.35,.7,nq(P*17.+60.)),under); c*=1.-.24*n1.z*(1.-oral)-.10*n2.z; if(mou>.5){c=mix(c,vec3(.56,.30,.24),ss(.35,.8,s)*.6);c=mix(c,vec3(.035,.018,.012),ss(.90,.95,s));} if(fun>.5)c*=mix(1.,.10,ss(.76,.84,s));
-      gThin=vPt.w; gAlb=c; gRo=mix(.52,.40,oral)+.10*n1.z-.06*white; gCo=.55+.45*n1.w; diffuseColor.rgb=max(c,0.); }`)
+      gThin=vPt.w; gAlb=c; c=mix(c,vec3(.62,.47,.40),cut*.35*(1.-oral)); gRo=mix(.52,.40,oral)-.08*cut+.10*n1.z-.06*white; gCo=.55+.45*n1.w; diffuseColor.rgb=max(c,0.); }`)
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=gRo;')
     // 凹凸：広げた姿での傾きを、画面の上での傾きに直して、いまの面に足す
     .replace('#include <normal_fragment_maps>',/*glsl*/`{ vec3 dx=dFdx(vR),dy=dFdy(vR),sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition); float hx=dot(gG,dx),hy=dot(gG,dy); vec3 r1=cross(sy,normal),r2=cross(normal,sx); float det=dot(sx,r1)*faceDirection; vec3 g=sign(det)*(hx*r1+hy*r2); normal=normalize(abs(det)*normal-g*1.15); }`)
