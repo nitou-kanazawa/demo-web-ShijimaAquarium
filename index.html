@@ -46,7 +46,7 @@
 
 <section id="walk" inert aria-label="館内を歩く">
   <div class="near"><h2></h2><p></p><button id="wsee">この水槽を見る</button></div>
-  <div class="wt"><div id="mini"></div><button id="wafter" aria-pressed="false" title="館内の灯りを落とす・戻す（C）">閉館後にする</button><button id="wtorch" aria-pressed="true" title="懐中電灯をつける・消す（L）" hidden>懐中電灯を消す</button><button id="wnext">つぎの水槽へ</button><button id="wmap" title="館内図へ（Esc）">館内図</button></div>
+  <div class="wt"><div id="mini"></div><button id="wafter" aria-pressed="false" title="館内の灯りを落とす・戻す（C）">閉館後にする</button><button id="wtorch" aria-pressed="true" title="懐中電灯をつける・消す（L）" hidden>懐中電灯を消す</button><button id="wnext">つぎの水槽へ</button><button id="wset" aria-pressed="false" title="音と設定">設定</button><button id="wmap" title="館内図へ（Esc）">館内図</button></div>
   <p class="how"><span class="pc">W A S D か矢印キーで歩く。ドラッグで見回す。床や窓を押すと、そこまで歩く。<i>懐中電灯は、指した所を照らす。</i></span><span class="sp">床や窓を押すと、そこまで歩く。なぞると見回す。<i>懐中電灯は、見ている方を照らす。</i></span></p>
 </section>
 
@@ -59,6 +59,10 @@
   <label class="q">画質 <select id="qual"><option value="0">自動</option><option value="1">高い</option><option value="0.75">軽い</option></select></label>
   <label class="q sn">生きもの <select id="life"><option value="1">いる</option><option value="0">いない</option></select></label>
   <label class="q">光と空気 <select id="fx"><option value="1">豊か</option><option value="0">控えめ</option></select></label>
+  <div class="lk" role="group" aria-label="ドラッグの向きと感度"><span>ドラッグ</span><b>館内・トンネル</b><b>ほかの水槽</b>
+    <span>左右を反転</span><input type="checkbox" data-drag="hall.x" aria-label="館内・トンネルで、左右を反転"><input type="checkbox" data-drag="tank.x" aria-label="ほかの水槽で、左右を反転">
+    <span>上下を反転</span><input type="checkbox" data-drag="hall.y" aria-label="館内・トンネルで、上下を反転"><input type="checkbox" data-drag="tank.y" aria-label="ほかの水槽で、上下を反転">
+    <span>感度</span><p><input type="range" min="0.3" max="3" step="0.1" data-drag="hall.s" aria-label="館内・トンネルの感度"><output></output></p><p><input type="range" min="0.3" max="3" step="0.1" data-drag="tank.s" aria-label="ほかの水槽の感度"><output></output></p></div>
   <dl class="rv"><dt>ドラッグ</dt><dd>水槽に沿って歩く</dd><dt>ホイール</dt><dd>近づく</dd><dt>← →</dt><dd>となりの場所、となりの生きものへ</dd><dt>1 – 4</dt><dd>全景と、それぞれの場所</dd><dt>スペース</dt><dd>えさや灯りなど、その水槽のしかけ</dd><dt>H</dt><dd>文字を隠す</dd><dt>Esc</dt><dd>館内図へ戻る</dd></dl>
   <dl class="sn"><dt>1 – 8</dt><dd>水槽を選ぶ</dd><dt>← →</dt><dd>となりの水槽へ</dd><dt>V</dt><dd>視点を変える</dd><dt>スペース</dt><dd>その種らしい行動</dd><dt>Y</dt><dd>あくび</dd><dt>B</dt><dd>ほかの生きものを順に見る</dd><dt>H</dt><dd>文字を隠す</dd><dt>ドラッグ・ホイール</dt><dd>のぞき込む・近づく</dd><dt>頭のそばを指す</dt><dd>蛇がこちらに気づく</dd><dt>Esc</dt><dd>館内図へ戻る</dd></dl>
   <p class="cred">生きものの形・模様・動きは、すべてプログラムで生成しています。風景の素材は Poly Haven、環境音は BigSoundBank（いずれも CC0）。</p>
