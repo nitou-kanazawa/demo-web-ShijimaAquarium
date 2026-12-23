@@ -1,0 +1,4 @@
+// 生きものを並べた絵： node docs/figures/life.mjs 出力.jpg 画像=名前 ...
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const [,,out,...f]=process.argv; const b=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true}); const p=await b.newPage(); await p.setViewport({width:1650,height:Math.ceil(f.length/3)*344});
+await p.setContent(`<body style="margin:0;background:#0b0c0c;color:#e8dfc8;font:19px 'Yu Mincho',serif;display:grid;grid-template-columns:repeat(3,550px)">${f.map(x=>{const [i,n]=x.split('=');return `<div style="height:344px"><img style="width:546px;height:307px;object-fit:cover;display:block;margin:0 2px" src="data:image/jpeg;base64,${fs.readFileSync(i).toString('base64')}"><p style="margin:3px 12px;line-height:28px">${n}</p></div>`;}).join('')}</body>`); await p.screenshot({path:out,type:'jpeg',quality:86}); await b.close();

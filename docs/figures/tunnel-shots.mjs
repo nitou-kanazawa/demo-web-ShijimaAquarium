@@ -1,0 +1,9 @@
+// 海のトンネルの説明に使う途中の絵と、館内図・コーナー一覧の写真を撮る： node docs/figures/tunnel-shots.mjs （npm run dev を動かしておく）
+import puppeteer from 'puppeteer-core'; import fs from 'fs'; const src=fs.readFileSync('tools/shots.mjs','utf8'),exe=src.match(/executablePath:\s*['"]([^'"]+)/)[1],args=eval(src.match(/args:\s*(\[[^\]]*\])/)[1]); fs.mkdirSync('docs/figures/tmp',{recursive:true});
+const b=await puppeteer.launch({executablePath:exe,headless:'new',args,defaultViewport:{width:1280,height:720}}),p=await b.newPage(); await p.goto('http://localhost:5199/#aruku');await p.waitForFunction("!document.querySelector('#enter').disabled",{timeout:30000});await p.evaluate("document.querySelector('#enter').click()");await p.waitForFunction("__app.walk.on&&__app.walk.fade>.9",{timeout:30000});
+const save=(n,u)=>fs.writeFileSync(`docs/figures/tmp/${n}.png`,Buffer.from(u.split(',')[1],'base64'));
+await p.evaluate(()=>{const A=__app,W=A.walk;A.r.setAnimationLoop(null);window.at=(x,z,y,t=0)=>{W.at={x,z,yaw:y*Math.PI/180};W.pitch=t;W.go=null;W.fade=W.fadeT=1;for(let i=0;i<14;i++)W.frame(1/60);return A.r.domElement.toDataURL('image/png');};});
+save('tn_c',await p.evaluate('at(40.6,20.9,-74)')); save('tn_in',await p.evaluate('at(48.6,21.5,88)'));
+save('tn_a',await p.evaluate("(()=>{const W=__app.walk,k=W.sea;W.sea=null;const u=at(40.6,20.9,-74);W.sea=k;return u;})()"));
+save('tn_b',await p.evaluate("(()=>{const W=__app.walk,h=W.hall;W.hall=W.blank;const u=at(40.6,20.9,-74);W.hall=h;return u;})()"));
+await p.evaluate("__app.walk.at={x:23,z:42.2,yaw:0};document.querySelector('#wmap').click()");await new Promise(f=>setTimeout(f,1700));await p.hover('.corner[data-corner=kujira]');await new Promise(f=>setTimeout(f,1200));await p.screenshot({path:'docs/img/lobby.jpg',type:'jpeg',quality:90}); await b.close();process.exit(0);

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>しじま水族館</title><meta name="description" content="灯りを落とした館内で、生きものの時間を眺める。"><meta name="theme-color" content="#050606">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070808'/%3E%3Cpath d='M6 22c5 0 5-6 10-6s5 6 10 0' fill='none' stroke='%23cdbf9f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="view" aria-label="水槽"></canvas>
+<div id="veil"></div>
+
+<section id="door">
+  <h1>しじま水族館</h1>
+  <p class="sub">灯りを落とした館内で、生きものの時間を眺める。</p>
+  <button id="enter" disabled><span>灯りをつけています</span></button>
+  <p class="hint">音が流れます。ヘッドホンをおすすめします。</p>
+</section>
+
+<section id="lobby" inert aria-label="館内図">
+  <header><h2>館内図</h2><p class="name"></p><span class="go"><button id="stroll">館内を歩く</button><button id="stroll2">閉館後の館内を歩く</button></span></header>
+  <div id="plan"></div>
+  <div id="corners"></div>
+  <p id="about" aria-live="polite"></p>
+</section>
+
+<div id="passage" aria-live="polite"><p class="no"></p><p class="ja"></p><p class="pl"></p></div>
+
+<main id="ui" hidden>
+  <header id="plate">
+    <p class="no"></p>
+    <div><h2></h2><p class="sci"></p></div>
+    <p class="state" aria-live="polite"></p>
+  </header>
+  <div id="ways"><button id="back" title="この水槽の前の通路に戻って歩く（W）">館内を歩く</button><button id="map" title="館内図へ戻る（Esc）">館内図</button></div>
+  <nav id="rail" aria-label="水槽を選ぶ"></nav>
+  <div id="tools">
+    <button id="act" class="act"></button>
+    <button id="yawn" class="sn" title="口を大きく開けるようすを見る（Y）">あくび</button>
+    <div class="seg rv" id="vw" role="group" aria-label="見る場所"></div>
+    <div class="seg sn" role="group" aria-label="視点"><button data-view="wide">全景</button><button data-view="body">全身</button><button data-view="head">頭部</button><button data-view="life" title="同じ水槽の生きものを近くで見る。もう一度押すと次へ（B）">生きもの</button></div>
+    <button id="night" aria-pressed="false" title="昼と夜を切り替える（N）">夜にする</button>
+    <button id="info" aria-pressed="false" title="解説を開く（I）">解説</button>
+    <button id="more" aria-pressed="false" title="音と設定">設定</button>
+  </div>
+</main>
+
+<section id="walk" inert aria-label="館内を歩く">
+  <div class="near"><h2></h2><p></p><button id="wsee">この水槽を見る</button></div>
+  <div class="wt"><div id="mini"></div><button id="wafter" aria-pressed="false" title="館内の灯りを落とす・戻す（C）">閉館後にする</button><button id="wtorch" aria-pressed="true" title="懐中電灯をつける・消す（L）" hidden>懐中電灯を消す</button><button id="wnext">つぎの水槽へ</button><button id="wmap" title="館内図へ（Esc）">館内図</button></div>
+  <p class="how"><span class="pc">W A S D か矢印キーで歩く。ドラッグで見回す。床や窓を押すと、そこまで歩く。<i>懐中電灯は、指した所を照らす。</i></span><span class="sp">床や窓を押すと、そこまで歩く。なぞると見回す。<i>懐中電灯は、見ている方を照らす。</i></span></p>
+</section>
+
+<aside id="card" inert><button class="close" aria-label="解説を閉じる">閉じる</button><div class="in"></div></aside>
+<aside id="set" inert>
+  <label>音量 <input id="vol" type="range" min="0" max="100" value="80"></label>
+  <button id="mute" aria-pressed="false">音を消す</button>
+  <button id="tour" aria-pressed="false">順に巡る</button>
+  <button id="full">全画面にする</button>
+  <label class="q">画質 <select id="qual"><option value="0">自動</option><option value="1">高い</option><option value="0.75">軽い</option></select></label>
+  <label class="q sn">生きもの <select id="life"><option value="1">いる</option><option value="0">いない</option></select></label>
+  <label class="q">光と空気 <select id="fx"><option value="1">豊か</option><option value="0">控えめ</option></select></label>
+  <dl class="rv"><dt>ドラッグ</dt><dd>水槽に沿って歩く</dd><dt>ホイール</dt><dd>近づく</dd><dt>← →</dt><dd>となりの場所、となりの生きものへ</dd><dt>1 – 4</dt><dd>全景と、それぞれの場所</dd><dt>スペース</dt><dd>えさや灯りなど、その水槽のしかけ</dd><dt>H</dt><dd>文字を隠す</dd><dt>Esc</dt><dd>館内図へ戻る</dd></dl>
+  <dl class="sn"><dt>1 – 8</dt><dd>水槽を選ぶ</dd><dt>← →</dt><dd>となりの水槽へ</dd><dt>V</dt><dd>視点を変える</dd><dt>スペース</dt><dd>その種らしい行動</dd><dt>Y</dt><dd>あくび</dd><dt>B</dt><dd>ほかの生きものを順に見る</dd><dt>H</dt><dd>文字を隠す</dd><dt>ドラッグ・ホイール</dt><dd>のぞき込む・近づく</dd><dt>頭のそばを指す</dt><dd>蛇がこちらに気づく</dd><dt>Esc</dt><dd>館内図へ戻る</dd></dl>
+  <p class="cred">生きものの形・模様・動きは、すべてプログラムで生成しています。風景の素材は Poly Haven、環境音は BigSoundBank（いずれも CC0）。</p>
+</aside>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
