@@ -130,6 +130,9 @@
 | カクレクマノミ | [fishbase.se](https://www.fishbase.se/summary/6509) |
 | シャコガイの仲間 | [guinnessworldrecords.com](https://guinnessworldrecords.com/world-records/70401-largest-clam) |
 | アオウミガメ | [env.go.jp](https://www.env.go.jp/nature/np/animal_prot/fauna/rept02_gs_turtle.html) |
+| ユカタハタ | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/serranidae/07.html)・[fishbase.se](https://www.fishbase.se/summary/6450) |
+| カスミアジ | [fishbase.se](https://fishbase.se/summary/1906)・[aquariumofpacific.org](https://aquariumofpacific.org/onlinelearningcenter/species/bluefin_trevally) |
+| ホンソメワケベラ | [fishbase.mnhn.fr](https://fishbase.mnhn.fr/summary/5650)・[粘液を好む事と、客の怒り方](https://pmc.ncbi.nlm.nih.gov/articles/PMC1626376)・[ハタの口の掃除](https://aquariumofpacific.org/blogs/comments/cleaner_wrasse_clean_a_grouper) |
 | ツノダシ | [fishbase.se](https://fishbase.se/summary/5950) |
 | タテジマキンチャクダイ | [australian.museum](https://australian.museum/emperor-angelfish-pomacanthus-imperator) |
 | イソガニ | [nhm.ac.uk](https://nhm.ac.uk/discover/news/2014/june/help-stem-the-asian-shore-crab-invasion.html) |

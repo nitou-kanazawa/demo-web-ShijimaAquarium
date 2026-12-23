@@ -18,6 +18,7 @@
 | `node docs/figures/fish.mjs` | 魚を無地の台で撮った姿（`shots/`） |
 | `node docs/figures/halls.mjs reef` | コーナーの場所と生きものを並べた絵 |
 | `node docs/figures/more-shots.mjs` | 群れ、水、ペンギン、カワウソ、翼、館内の途中の絵と記録（`tmp/`） |
+| `node docs/figures/shakai-film.mjs` | サンゴ礁の関わりの動画・GIF・写真 |
 | `node docs/figures/more.mjs` | 上の絵から、群れ・水・翼・館内などの図 |
 | `bash docs/figures/new-film.sh` | 干潟から夜の森までの動画と GIF |
 | `node docs/figures/stroll-film.mjs` | 館内を歩く動画と GIF |

@@ -32,9 +32,11 @@
     <p class="state" aria-live="polite"></p>
   </header>
   <div id="ways"><button id="back" title="この水槽の前の通路に戻って歩く（W）">館内を歩く</button><button id="map" title="館内図へ戻る（Esc）">館内図</button></div>
+  <p id="key" aria-hidden="true"><i style="--c:#ff6a4a">ねらう</i><i style="--c:#cfe0ff">こわがる</i><i style="--c:#ffc04a">追いはらう</i><i style="--c:#58f0a0">掃除</i></p>
   <nav id="rail" aria-label="水槽を選ぶ"></nav>
   <div id="tools">
     <button id="act" class="act"></button>
+    <button id="act2" aria-pressed="false" title="いま、だれがだれを見ているかを、光の線で見せる（R）" hidden></button>
     <button id="yawn" class="sn" title="口を大きく開けるようすを見る（Y）">あくび</button>
     <div class="seg rv" id="vw" role="group" aria-label="見る場所"></div>
     <div class="seg sn" role="group" aria-label="視点"><button data-view="wide">全景</button><button data-view="body">全身</button><button data-view="head">頭部</button><button data-view="life" title="同じ水槽の生きものを近くで見る。もう一度押すと次へ（B）">生きもの</button></div>
