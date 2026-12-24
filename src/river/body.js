@@ -1,5 +1,6 @@
 // 魚の体：横から見た輪郭と幅の線から胴を作り、鱗・銀色・模様を絵に焼き付け、泳ぎは頂点シェーダーで曲げる。
 // 体の座標は、体長（吻から尾びれの付け根）=1。前が +z、上が +y、左が +x。z=.5 が吻、z=-.5 が尾びれの付け根。
+import {compileMats} from '../precompile.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {pchip,clamp,lerp,smooth} from '../snake/shape.js';
@@ -59,9 +60,7 @@ const NZ=/*glsl*/`float hq(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return
 #define ss smoothstep
 `;
 // ── 焼き付け ──  col=(色, 銀) orm=(溝の陰, 粗さ, 金属) nrm=法線
-export function bakeFish(r,shape,geo,size){ const sp=shape.sp,sc=sp.scales,g=sp.gill,e=sp.eye,m=sp.mouth;
-  const U={uSc:{value:new THREE.Vector4(sc.n,sc.rows,sc.amp??1,sc.dark??.4)},uG:{value:new THREE.Vector3(g.s,g.y,g.h)},uE:{value:new THREE.Vector3(e.s,e.y,e.r)},uNp:{value:new THREE.Vector3(...shape.nose())},uEp:{value:new THREE.Vector3(...shape.E.p)},uEa:{value:new THREE.Vector3(...shape.E.a)},uEb:{value:new THREE.Vector3(...shape.E.b)},uM:{value:new THREE.Vector4(m.s,m.y0,m.y1,m.lip??.007)},uOut:{value:0},uLL:{value:sc.ll??.46}};
-  const mat=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side:THREE.DoubleSide,depthTest:false,uniforms:U,vertexShader:'out vec3 P;out vec2 st;out vec3 No;void main(){P=position;st=uv;No=normal;gl_Position=vec4(uv.x*2.-1.,uv.y*2.-1.,0.,1.);}',fragmentShader:`precision highp float;in vec3 P,No;in vec2 st;out vec4 oC;uniform vec4 uSc,uM;uniform vec3 uNp,uG,uE,uEp,uEa,uEb;uniform int uOut;uniform float uLL;${NZ}
+const bakeMat=(sp,U={})=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side:THREE.DoubleSide,depthTest:false,uniforms:U,vertexShader:'out vec3 P;out vec2 st;out vec3 No;void main(){P=position;st=uv;No=normal;gl_Position=vec4(uv.x*2.-1.,uv.y*2.-1.,0.,1.);}',fragmentShader:`precision highp float;in vec3 P,No;in vec2 st;out vec4 oC;uniform vec4 uSc,uM;uniform vec3 uNp,uG,uE,uEp,uEa,uEb;uniform int uOut;uniform float uLL;${NZ}
     float H; // 凹凸
     // 鱗：前の鱗ほど上に重なる。返り値 (縁までの距離, 中心の列, 中心の段, 後ろへの位置)
     vec4 scaleAt(vec2 c){ vec4 b=vec4(0.,0.,0.,-1.); float bc=1e9; float r0=floor(c.y+.5); for(int j=-1;j<=1;j++){float r=r0+float(j),o=mod(r,2.)*.5; for(int i=-1;i<=1;i++){float k=floor(c.x-o)+float(i)+o; vec2 d=vec2((c.x-k-.08)/.98,(c.y-r)/.78); if(d.x<-.2)continue; float q=length(vec2(max(d.x,0.),d.y)); if(q<1.&&k<bc){bc=k;b=vec4(1.-q,k,r,d.x);} }} return b; }
@@ -86,6 +85,11 @@ export function bakeFish(r,shape,geo,size){ const sp=shape.sp,sc=sp.scales,g=sp.
       float nd=length(P-uNp); float no=1.-ss(.0030,.0052,nd); c*=1.-.80*no; H-=.0020*no; H+=.0010*exp(-pow((nd-.0068)/.0020,2.));
       float so=1.-ss(.98,1.05,er); c=mix(c,vec3(.012),so);sil*=1.-so; 
       if(uOut==0)oC=vec4(sqrt(clamp(c,0.,1.)),clamp(sil,0.,1.)); else if(uOut==1)oC=vec4(1.-.5*gl-.5*ml-.25*rim*amp,clamp(ro,.05,1.),sil,1.); else { vec2 px=vec2(dFdx(s),dFdy(t)); vec3 Tu=dFdx(P)/px.x,Tv=dFdy(P)/px.y; float hx=dFdx(H)/max(length(dFdx(P)),1e-7),hy=dFdy(H)/max(length(dFdy(P)),1e-7); vec3 n=normalize(vec3(-hx,-hy,1.)); oC=vec4(n*.5+.5,1.); } }`});
+// 模様を焼くシェーダーは種ごとに違い、組み立てを待つと1つ0.15秒ほど固まる。先にまとめて裏で組み立てておく。返り値を呼ぶと片づく
+export const warmFish=(r,SP,more=[])=>compileMats(r,[...new Map(SP.map(sp=>[sp.skin,sp])).values()].map(sp=>bakeMat(sp)).concat(more));
+export function bakeFish(r,shape,geo,size){ const sp=shape.sp,sc=sp.scales,g=sp.gill,e=sp.eye,m=sp.mouth;
+  const U={uSc:{value:new THREE.Vector4(sc.n,sc.rows,sc.amp??1,sc.dark??.4)},uG:{value:new THREE.Vector3(g.s,g.y,g.h)},uE:{value:new THREE.Vector3(e.s,e.y,e.r)},uNp:{value:new THREE.Vector3(...shape.nose())},uEp:{value:new THREE.Vector3(...shape.E.p)},uEa:{value:new THREE.Vector3(...shape.E.a)},uEb:{value:new THREE.Vector3(...shape.E.b)},uM:{value:new THREE.Vector4(m.s,m.y0,m.y1,m.lip??.007)},uOut:{value:0},uLL:{value:sc.ll??.46}};
+  const mat=bakeMat(sp,U);
   const half=geo.clone(); half.setIndex(Array.from(geo.index.array).slice(0,geo.index.count/2)); const sceneB=new THREE.Scene(),ms=new THREE.Mesh(half,mat); ms.frustumCulled=false; sceneB.add(ms); const cam=new THREE.Camera(); const old=r.getRenderTarget(),au=r.shadowMap.autoUpdate; r.shadowMap.autoUpdate=false; const out=[]; const cc=new THREE.Color();r.getClearColor(cc);const ca=r.getClearAlpha(); r.setClearColor(0x808080,1);
   for(let i=0;i<3;i++){ const rt=new THREE.WebGLRenderTarget(size,size/2,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,anisotropy:8}); U.uOut.value=i; r.setRenderTarget(rt); r.clear(); r.render(sceneB,cam); out.push(rt); }
   r.setRenderTarget(old); r.setClearColor(cc,ca); r.shadowMap.autoUpdate=au; half.dispose(); mat.dispose(); return out; }
