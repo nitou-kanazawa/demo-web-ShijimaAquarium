@@ -5,7 +5,7 @@ import {NS} from './snake/snake.js';
 import {clamp,lerp,smooth} from './snake/shape.js';
 import {FishShape} from './river/body.js';
 import {FISH} from './river/species.js';
-import {Poser,drawBones} from './hall/skeleton.js';
+import {Poser,drawBones} from './hall/skeleton.js'; import {LITE} from './env/kit.js';
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),V=()=>new THREE.Vector3(),TAU=Math.PI*2;
 const isJ=a=>!!(a?.s?.R&&a.q); // くらげ
 const SOFT=new Set(['jinbei','shumoku','torafu','rabuka','clado','shirowani']); // サメの仲間：骨ではなく軟骨。肋骨はごく短く、えらの穴が並ぶ
@@ -55,7 +55,9 @@ export class Observe{
   get still(){ return this.app.S?.hall?.id==='tunnel'; }
   get a(){ const v=this.app.view;return this.app.S?.river&&v.mode==='fish'?v.fish:null; }
   start(){ this.on=true;this.tr.length=0;this.new=true;this.hit=null;this.az0=this.app.view.az;this.app.view.zoom=1;if(!this.parts().some(p=>p[0]===this.part))this.part=this.parts()[0][0]; }
-  stop(){ this.on=false;this.rate=1;this.hit=null;this.L.clear();this.app.view.zoom=1;this.app.view.az=0;this.app.view.el=.05; }
+  // 見ている魚の頭を、細かい絵に替える。相手が替わったら元へ戻す
+  sharpen(M){ if(M===this.shM)return;this.shM?.sharp?.(false);this.shM=M;if(!LITE)M?.sharp?.(true); }
+  stop(){ this.on=false;this.sharpen(null);this.rate=1;this.hit=null;this.L.clear();this.app.view.zoom=1;this.app.view.az=0;this.app.view.el=.05; }
   // 相手が替わった
   turn(){ this.tr.length=0;this.hit=null;this.app.view.zoom=1; const P=this.parts();if(!P.some(p=>p[0]===this.part))this.part=P[0][0]; }
   parts(){ const S=this.app.S;if(!S)return[]; if(S.m)return[['face','頭'],['eye','目'],['skin','鱗'],['tail','尾'],['all','全身']]; const a=this.a; if(!a)return[]; if(isJ(a))return[['bell','かさ'],['arm','触手'],['all','全身']]; if(this.own)return this.own.parts; if(ROUND.has(a.id))return[['mid','近くで'],['all','全身']]; return shapeOf(a)?[['face','顔'],['eye','目'],['skin','鱗'],['tail','尾'],['all','全身']]:[['fore','前'],['mid','まん中'],['hind','うしろ'],['all','全身']]; }
@@ -83,7 +85,7 @@ export class Observe{
     if(this.part==='eye'){ _i.copy(M).invert();_a.copy(cam.position).applyMatrix4(_i);if(Math.abs(_a.x)>.4)this.side=Math.sign(_a.x);const p=F.E.p;at(p[0]*this.side,p[1],.5-p[2]);this.rad=L*Math.max(F.sp.eye.r*2.6,.02); }
     else if(this.part==='face'){at(0,my(gs*.55),gs*.55);this.rad=L*Math.max(gs*.76,hh(gs)*1.36);} else if(this.part==='skin'){at(0,my(.42),.42);this.rad=L*Math.max(.07,hh(.42)*.72);} else {at(0,my(.97),1.02);this.rad=L*Math.max(.15,hh(.6)*1.1);} }
   // カメラ。水槽の外、ガラスの前から、細い画角でのぞく（中には入らない）
-  cam(dt){ const app=this.app,S=app.S,v=app.view,c=app.cur,cam=app.cam,[W,H,D]=S.tank.size,asp=cam.aspect; if(S.river&&!this.a)return false; if(this.still){const a=this.a;if(a!==this.a0){this.a0=a;this.turn();this.onturn?.();}return false;} const a=this.a; if(a!==this.a0){this.a0=a;this.turn();this.onturn?.();this.new=true;}
+  cam(dt){ const app=this.app,S=app.S,v=app.view,c=app.cur,cam=app.cam,[W,H,D]=S.tank.size,asp=cam.aspect; if(S.river&&!this.a)return false; if(this.still){const a=this.a;if(a!==this.a0){this.a0=a;this.turn();this.onturn?.();}return false;} const a=this.a; if(a!==this.a0){this.a0=a;this.turn();this.onturn?.();this.new=true;} this.sharpen(a?this.mesh(a)?.M:null);
     app.mouse.sx=damp(app.mouse.sx,app.mouse.x,1.5,dt);app.mouse.sy=damp(app.mouse.sy,app.mouse.y,1.5,dt); this.aim(); const p=this.pt,r=this.rad,wide=this.part==='all'&&!this.hit; if(this.S0!==S){this.S0=S;this.pv.copy(p);}
     // 体が動いたぶんは、遅れずに付いていく。遅らせるのは、部位を替えた時の寄り方だけ
     if(!this.new&&this.pk===this.part+(this.hit?this.hit.n:'')){_a.subVectors(p,this.pv);if(_a.length()<r*4){c.x+=_a.x*.85;c.y+=_a.y*.85;c.z+=0;c.tx+=_a.x;c.ty+=_a.y;c.tz+=_a.z;}} this.pk=this.part+(this.hit?this.hit.n:'');this.pv.copy(p);this.new=false;
