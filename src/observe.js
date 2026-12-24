@@ -5,6 +5,7 @@ import {NS} from './snake/snake.js';
 import {clamp,lerp,smooth} from './snake/shape.js';
 import {FishShape} from './river/body.js';
 import {FISH} from './river/species.js';
+import {Poser,drawBones} from './hall/skeleton.js';
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),V=()=>new THREE.Vector3(),TAU=Math.PI*2;
 const isJ=a=>!!(a?.s?.R&&a.q); // くらげ
 const SOFT=new Set(['jinbei','shumoku','torafu','rabuka','clado','shirowani']); // サメの仲間：骨ではなく軟骨。肋骨はごく短く、えらの穴が並ぶ
@@ -60,7 +61,7 @@ export class Observe{
   parts(){ const S=this.app.S;if(!S)return[]; if(S.m)return[['face','頭'],['eye','目'],['skin','鱗'],['tail','尾'],['all','全身']]; const a=this.a; if(!a)return[]; if(isJ(a))return[['bell','かさ'],['arm','触手'],['all','全身']]; if(this.own)return this.own.parts; if(ROUND.has(a.id))return[['mid','近くで'],['all','全身']]; return shapeOf(a)?[['face','顔'],['eye','目'],['skin','鱗'],['tail','尾'],['all','全身']]:[['fore','前'],['mid','まん中'],['hind','うしろ'],['all','全身']]; }
   // 体のつくりが独特な種は、狙う所と重ねる線を、その種の側で決める（mesh の look）
   get own(){ const a=this.a;return a&&!isJ(a)&&this.mesh(a)?.M.look||null; }
-  bones(){ const S=this.app.S,a=this.a;return !!(S?.m||a&&(shapeOf(a)||this.mesh(a)?.M.bones)); }
+  bones(){ const S=this.app.S,a=this.a;return !!(S?.m||a&&(shapeOf(a)||this.mesh(a)?.M.bones||this.mesh(a)?.M.sk)); }
   mesh(a){ const m=this.app.S.tank.shoal.mesh?.[a.id];return Array.isArray(m)?m.find(x=>x.A.includes(a)):m; }
   // 見えているかを、体の中心ではなく、いま見ている部位で確かめるための写し
   proxy(){ const a=this.a;if(!a||isJ(a))return a;return Object.create(a,{pos:{value:this.pt},L:{value:Math.min(a.L,this.rad*2)}}); }
@@ -121,7 +122,7 @@ export class Observe{
     { const o={},ds=sn.L/160;let f=0;for(let i=0;i<46;i++){const g=m.sig-sn.L-i*ds;if(g<2*m.ds)break;m.at(g,o);const [W,,D]=S.tank.size;if(Math.abs(o.x)>W/2||Math.abs(o.z)>D/2)break;const g0=o.y!==undefined?o.y:m.w.support(o.x,o.z)+.002*sn.L,y=f?q.y+clamp(g0-q.y,-ds*.7,ds*.7):g0;p.set(o.x,y,o.z);if(f&&i%2)L.add(q,p,COL.nose,.8*(1-i/46),-1.6);q.copy(p);f=1;} }
     for(let i=1;i<n;i++){ p.set(c.x[i-1],c.yy[i-1],c.z[i-1]);q.set(c.x[i],c.yy[i],c.z[i]);const lift=clamp((c.yy[i]-c.lo[i])/c.r[i]*1.6-.25); L.add(p,q,[lerp(COL.body[0],COL.tail[0],lift),lerp(COL.body[1],COL.tail[1],lift),lerp(COL.body[2],COL.tail[2],lift)],.95,1.7*z); if(i%3===0&&lift<.05){p.copy(q);p.y-=c.r[i]*.9;L.dot(p,COL.on,.92,2.1*z);} }
     sn.headWorld(p,0);sn.headWorld(q,1);_a.subVectors(p,q);const h=V().copy(p).addScaledVector(_a,.9);L.arrow(V().copy(p).addScaledVector(_a,.12),h,COL.go,.9,1.5,this.app.cam); }
-  fishBones(a,F){ const L=this.L; if(!F){const B=this.mesh(a)?.M.bones?.(this.mesh(a).A.indexOf(a),a);if(B)for(const [p,q] of B){const l=p.distanceTo(q);L.tube(p,q,COL.bone,clamp(l*.09,a.L*.004,a.L*.012),clamp(l*.07,a.L*.003,a.L*.010));L.tube(p,p,COL.jaw,clamp(l*.13,a.L*.006,a.L*.016));}return;}
+  fishBones(a,F){ const L=this.L; if(!F){ const me=this.mesh(a);if(me?.M.sk){this.po||=new Poser(this.app.r);drawBones(L,COL,this.po.pose(me.M.skOf?.(a)||me.M,me.A.indexOf(a)),a.L);return;} const B=this.mesh(a)?.M.bones?.(this.mesh(a).A.indexOf(a),a);if(B)for(const [p,q] of B){const l=p.distanceTo(q);L.tube(p,q,COL.bone,clamp(l*.09,a.L*.004,a.L*.012),clamp(l*.07,a.L*.003,a.L*.010));L.tube(p,p,COL.jaw,clamp(l*.13,a.L*.006,a.L*.016));}return;}
     const W=F.W,M=_i.copy(_m),sp=F.sp,g=gillS(F),l=a.L,P=(x,y,s)=>warp(a,W,x,y,.5-s,V()).applyMatrix4(M),ys=s=>lerp(F.bot(s),F.top(s),lerp(.66,.52,smooth(.3,.85,s))),soft=SOFT.has(a.id),cb=soft?COL.soft:COL.bone,n=soft?64:36,s0=g*(soft?.80:.92),hs=(F.top(.3)-F.bot(.3)),b=l*clamp(hs,.12,.42)*.020; let pv=null;
     for(let i=0;i<=n;i++){ const u=i/n,s=lerp(s0,1.0,u),y=ys(s),T=F.top(s),B=F.bot(s),c=P(0,y,s),k=lerp(1.25,.62,u); if(pv){L.tube(_a.copy(pv).lerp(c,.10),_b.copy(pv).lerp(c,.86),cb,b*k*1.35,b*k*1.35);} pv=c; if(soft){if(i<n)for(const e of [T,B])L.tube(c,P(0,lerp(y,e,.20),s+.012),cb,b*.7*k,b*.4*k);continue;} if(i<n){const bk=.05; L.rod([c,P(0,lerp(y,T,.42),s+bk*.35),P(0,lerp(y,T,.80),s+bk)],COL.rib,b*.62*k,b*.26*k,2);
         if(s>.50)L.rod([c,P(0,lerp(y,B,.42),s+bk*.35),P(0,lerp(y,B,.80),s+bk)],COL.rib,b*.62*k,b*.26*k,2); else if(i>0)for(const sd of [1,-1]){const w=F.wid(s)*.80,yb=lerp(y,B,.84);L.rod([c,P(sd*w*.66,lerp(y,yb,.16),s+.008),P(sd*w*.95,lerp(y,yb,.45),s+.022),P(sd*w*.86,lerp(y,yb,.76),s+.042),P(sd*w*.42,yb,s+.060)],COL.rib,b*.52,b*.24,2);} } }

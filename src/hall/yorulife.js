@@ -1,5 +1,6 @@
 // 夜の森の空を飛ぶもの：フクロウ（風切り羽を一枚ずつ、腕の骨に沿わせて畳み、開く）・オオミズアオ・キクガシラコウモリ
 import * as THREE from 'three'; import {grid,tube,ball,critter} from './critter.js'; import {lerp,clamp,smooth} from '../snake/shape.js'; import {tab} from './penguin.js';
+import {SK} from './skeleton.js';
 const TAU=6.28319,G=v=>v.toFixed(4);
 // ── フクロウ ── 全長=1。立った姿勢で作る（背が -z、頭が +y、右の翼が +x）。原点は体の中心、足の裏は y=-.40
 export const FOOT=.405;
@@ -54,7 +55,7 @@ export function buildFukuro(r,sp,n){ const L=[],SH=9;
       else if(kd<9.5){float u=jj.x,b=jj.y*2.-1.;float bw=fract(u*5.2+.2+.06*sin(b*4.));c=mix(vec3(.50,.45,.36),vec3(.155,.115,.080),ss(.38,.46,bw)*ss(.98,.90,bw));c*=.78+.35*nq(vec3(b*5.,u*70.,kn));c=mix(c,vec3(.25,.2,.14),ss(.06,.02,abs(b))*.7);ro=.75;}
       else if(kd<10.5){float h=max(jj.y,0.);if(jj.y>.001&&fine*.6+mid*.4<.15+h*.62)discard;c=vec3(.42,.36,.275)*(.62+.5*mid);c=mix(c,br,ss(.55,.75,n2)*.5);ro=.9;} else {c=vec3(.030,.026,.024);ro=.25;}` });
   const dp=M.body.customDepthMaterial,od=dp.onBeforeCompile;dp.onBeforeCompile=q=>{od(q);q.vertexShader=q.vertexShader.replace('vec3 transformed=mv(position);','vec3 transformed=((k.x>.5&&k.x<2.5)&&k.y>.01)||(k.x>9.5&&k.x<10.5&&j.y>.01)?vec3(0.,-90.,0.):mv(position);');};
-  M.own=true;const m=new THREE.Matrix4(),s=new THREE.Vector3(); M.put=(i,a)=>{ M.body.setMatrixAt(i,m.compose(a.pos,a.q||(a.q=new THREE.Quaternion()),s.setScalar(a.L)));M.iA.setXYZW(i,a.fa||0,a.fb||0,a.op||0,a.tf||0);M.iB.setXYZW(i,a.hx||0,a.hy||0,a.lid||0,a.lg||0);M.iC.setXYZW(i,a.seed,a.tone,a.puff||0,0); };M.flush=()=>{}; return M; }
+  M.own=true;const m=new THREE.Matrix4(),s=new THREE.Vector3(); M.put=(i,a)=>{ M.body.setMatrixAt(i,m.compose(a.pos,a.q||(a.q=new THREE.Quaternion()),s.setScalar(a.L)));M.iA.setXYZW(i,a.fa||0,a.fb||0,a.op||0,a.tf||0);M.iB.setXYZW(i,a.hx||0,a.hy||0,a.lid||0,a.lg||0);M.iC.setXYZW(i,a.seed,a.tone,a.puff||0,0); };M.flush=()=>{}; M.sk=()=>SK.owl(HC,OB); return M; }
 // ── オオミズアオ ── 羽を広げた幅=1。体は +z へ、羽は水平
 export function buildMizuao(r,sp,n){ const L=[]; const fore=(u,v)=>{ const ld=.150+.255*Math.pow(u,.62)-.085*u*u-.10*Math.pow(u,6),tr=lerp(-.015,-.010,u)+.075*u*u+.105*Math.pow(u,5); return[.030+u*.470,0,lerp(ld,tr,v)]; }, hind=(u,v)=>{ // u=前から後ろへ v=体から外へ
       const z=.095-.555*u,w=u<.52?.265*Math.pow(Math.sin(Math.PI*clamp(.10+u*.80)),.6):lerp(.262,.052,smooth(.52,.70,u))*(1-.0*u)+.020*smooth(.74,.93,u)-.055*Math.pow(clamp((u-.86)/.14),2.5),x0=.022+.125*smooth(.30,.68,u)+.030*smooth(.7,1,u); return[x0+v*Math.max(.002,w-(x0-.022)*.35),-.004,z]; };
@@ -82,4 +83,4 @@ export function buildKikugashira(r,sp,n){ const L=[]; const X=[[.040,.070,-.095]
     move:`if(k.x<1.5&&abs(p.x)>.018){float e=sign(p.x),x=abs(p.x),r=x-.02;float zc=p.z;float fo=iA.z;float wr=sm(.20,.30,x);float q=r*(1.-.30*fo*wr-.10*fo);p.z-=fo*wr*(x-.235)*.55;float an=iA.x*sm(0.,.06,r)+iA.y*sm(.12,.42,r);vec3 a=vec3(e*(.02+q*cos(an)),p.y+q*sin(an)+(k.x<.5?.020*sin(k.y*0.+j.y*3.1416)*sin(j.x*9.4):0.)*(1.-iA.w),p.z);
         float R=.052,th=1.57-(q*.62)/R*.62;vec3 b=vec3(e*(R+.010)*sin(1.57+(1.57-th)*0.+q*4.4),(R+.012)*-cos(1.57-q*4.4)*sign(1.)*1.+.004,mix(p.z,zc*.95-.01,1.));b=vec3(e*(R+.008+.010*j.y)*cos(q*6.0-.25),-(R+.008)*sin(q*6.0-.25)+.004,zc*.92-.012);p=mix(a,b,iA.w);}`,
     skin:`float n1=nq(P*30.);if(kd<.5){float u=jj.x,v=jj.y;c=mix(vec3(.085,.060,.050),vec3(.150,.105,.085),nq(P*vec3(60.,1.,18.)));c*=.75+.45*nq(P*220.);em=vec3(.012,.006,.004)*n1;ro=.55;} else if(kd<1.5){c=vec3(.17,.115,.090);ro=.5;} else if(kd<2.5){if(kn>.001&&nq(P*vec3(420.,420.,130.))<.17+kn*.62)discard;c=mix(vec3(.36,.28,.21),vec3(.215,.150,.100),ss(-.02,.02,P.y))*(.55+.6*kn);ro=.9;} else if(kd<3.5){c=vec3(.21,.145,.115)*(.7+.5*n1);ro=.6;} else if(kd<4.5){c=vec3(.01);ro=.05;} else {c=vec3(.36,.235,.20)*(.8+.4*nq(P*300.));ro=.5;}` });
-  M.own=true;const m=new THREE.Matrix4(),s=new THREE.Vector3(); M.put=(i,a)=>{ M.body.setMatrixAt(i,m.compose(a.pos,a.q||(a.q=new THREE.Quaternion()),s.setScalar(a.L)));M.iA.setXYZW(i,a.fa||0,a.fb||0,a.fo||0,a.wr||0);M.iC.setXYZW(i,a.seed,a.tone,0,0); };M.flush=()=>{}; return M; }
+  M.own=true;const m=new THREE.Matrix4(),s=new THREE.Vector3(); M.put=(i,a)=>{ M.body.setMatrixAt(i,m.compose(a.pos,a.q||(a.q=new THREE.Quaternion()),s.setScalar(a.L)));M.iA.setXYZW(i,a.fa||0,a.fb||0,a.fo||0,a.wr||0);M.iC.setXYZW(i,a.seed,a.tone,0,0); };M.flush=()=>{}; M.sk=()=>SK.bat(); return M; }

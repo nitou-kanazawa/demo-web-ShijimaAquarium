@@ -1,5 +1,6 @@
 // 南極の海の生きもの：ウェッデルアザラシ、ナンキョクオキアミ、オオウミグモ、氷の下の魚
 import * as THREE from 'three'; import {grid,tube,ball,critter,tag} from './critter.js'; import {lerp,clamp,smooth} from '../snake/shape.js'; import {tab} from './penguin.js';
+import {SK} from './skeleton.js';
 const D=Math.PI/180;
 export const SEA={weddell:{id:'weddell',len:2.35,belly:.13},okiami:{id:'okiami',len:.062,belly:.1},umigumo:{id:'umigumo',len:.34,belly:.0}};
 // [z, 背, 腹, 横]
@@ -30,7 +31,7 @@ export function buildSeal(r,sp,n){ const L=[],A=Math.abs; const sec=(z,a)=>{cons
           float my=-.0265+.55*max(.462-P.z,0.)*ss(.40,.46,P.z)*.35;float ml=exp(-pow((P.y-my)/.0013,2.))*ss(.436,.446,P.z);c=mix(c,vec3(.022,.018,.018),ml*.95);float eL=length(vec3(abs(P.x),P.y,P.z)-vec3(.0405,.0215,.4315));c=mix(c,vec3(.055,.052,.052),ss(.0195,.0125,eL)*.9);float ear=ss(.0045,.0020,length(vec2(P.z-.372,P.y-.022)))*step(.02,abs(P.x));c=mix(c,vec3(.02),ear);vec2 wq=vec2(P.z*190.,P.y*190.);vec2 wb=floor(wq);float wd=length(fract(wq)-.5);c=mix(c,vec3(.10,.09,.085),ss(.28,.16,wd)*ss(.462,.470,P.z)*ss(.488,.483,P.z)*ss(-.026,-.018,P.y)*ss(.002,-.004,P.y)*.8); }
         else c*=.72; c*=.80+.24*n3+.16*n4;ro=.42; }
       else if(kd<3.5){c=vec3(.010,.007,.006);ro=.03;} else if(kd<6.5){c=vec3(.05,.045,.04);ro=.4;} else {c=vec3(.62,.58,.50);ro=.4;}` });
-  M.own=true;const q=new THREE.Quaternion(),e=new THREE.Euler(0,0,0,'YXZ'),m=new THREE.Matrix4(),s=new THREE.Vector3(); M.put=(i,a)=>{q.setFromEuler(e.set(-a.pitch,a.yaw,a.roll,'YXZ'));M.body.setMatrixAt(i,m.compose(a.pos,q,s.setScalar(a.L)));M.iA.setXYZW(i,a.ph,a.amp,a.bend,a.pp);M.iB.setXYZW(i,a.land||0,a.hp||0,a.hy||0,a.ff||0);M.iC.setXYZW(i,a.seed,a.tone,0,0);};M.flush=()=>{}; return M; }
+  M.own=true;const q=new THREE.Quaternion(),e=new THREE.Euler(0,0,0,'YXZ'),m=new THREE.Matrix4(),s=new THREE.Vector3(); M.put=(i,a)=>{q.setFromEuler(e.set(-a.pitch,a.yaw,a.roll,'YXZ'));M.body.setMatrixAt(i,m.compose(a.pos,q,s.setScalar(a.L)));M.iA.setXYZW(i,a.ph,a.amp,a.bend,a.pp);M.iB.setXYZW(i,a.land||0,a.hp||0,a.hy||0,a.ff||0);M.iC.setXYZW(i,a.seed,a.tone,0,0);};M.flush=()=>{}; M.sk=()=>SK.seal(TS); return M; }
 // ── ナンキョクオキアミ ── 体長=1。目が大きく、あしが並ぶ
 export function buildKrill(r,sp,n){ const hi=!sp.low,L=[],Y=z=>-.10*Math.pow(clamp((-.02-z)/.45),1.7),N=hi?26:14,S=hi?14:8; L.push(grid(N,S,(u,v)=>{const z=.36-u*.80,a=v*6.28319,cp=smooth(-.02,.06,z),w=lerp(.050,.066,cp)*Math.pow(Math.sin(Math.PI*clamp(.10+u*.80)),.45),seg=cp<.5?1+.05*Math.sin(u*44):1;return[Math.cos(a)*w*.80*seg,Y(z)+Math.sin(a)*w*1.12*seg,z];},{k:[0,0],wrap:true,flip:true}));
   for(const e of [-1,1]){L.push(ball(e*.050,.022,.375,.031,[3,e],[1,1,1],hi?14:8));for(let i=0;i<2;i++)L.push(tube([[e*.018,.0+i*.02,.37],[e*(.06+.03*i),.05-i*.06,.56],[e*(.12+.10*i),-.02-i*.10,.80-i*.12],[e*(.16+.18*i),-.10-.1*i,.95-.3*i]],t=>.0060*(1-t*.8),{seg:hi?5:3,n:hi?14:6,k:[5,e],num:1}));
