@@ -231,6 +231,7 @@
 
 | 生きもの | 資料 |
 | --- | --- |
+| キツネ | [animaldiversity.org](https://animaldiversity.org/accounts/Vulpes_vulpes/)、[pbs.org](https://www.pbs.org/wnet/nature/animal-guide-red-fox/2212)、[pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/25529529/)（聞きとる力）、[env.go.jp](https://www.env.go.jp/houdou/gazou/5533/6252/2143.pdf)（日本の分布） |
 | フクロウ | [pref.kyoto.jp](https://www.pref.kyoto.jp/kankyo/rdb/bio/db/bird0087.html)、[suntory.co.jp](https://www.suntory.co.jp/eco/birds/encyclopedia/detail/1483.html)、[bto.org](https://bto.org/volunteer-surveys/project-owl/learn-about-owls/owl-hearing) |
 | ニホンモモンガ | [pref.kyoto.jp](https://www.pref.kyoto.jp/kankyo/rdb/bio/db/man0018.html) |
 | ムササビ（くらべる相手） | [pref.kyoto.jp](https://www.pref.kyoto.jp/kankyo/rdb/bio/db/man0015.html) |

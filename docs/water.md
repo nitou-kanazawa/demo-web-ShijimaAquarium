@@ -46,4 +46,4 @@
 | 水面と映り込み | [src/hall/surface.js](../src/hall/surface.js) |
 | 泡としぶき | [src/hall/spray.js](../src/hall/spray.js) |
 
-[← 翼と膜](wings.md) ／ 次: [館内を歩く](building.md)
+[← 毛並み](fur.md) ／ 次: [館内を歩く](building.md)
