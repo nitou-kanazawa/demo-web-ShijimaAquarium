@@ -33,6 +33,8 @@ export const MUSEUM={ name:'しじま水族館', sub:'灯りを落とした館�
       label:'クジラの海', tanks:['#2f86b8','#3a9ac8','#2f86b8']},
     {id:'takobeya', ja:'タコの岩屋', lead:'一匹だけの、静かな部屋', text:'岩のすきまに暮らすマダコ。色を変え、忍び寄り、膜を広げてカニに飛びかかります。間近で、肌の色の粒まで見えます。', img:'takobeya', first:'takobeya', scenes:['takobeya'],
       label:'タコ', tanks:['#2f7f8a','#a8704a','#3a8f98']},
+    {id:'ebibeya', ja:'エビの岩棚', lead:'長いひげで、まわりを探る', text:'岩のすきまに暮らすイセエビと、白いひげをゆらす掃除屋のエビ。おどろくと、腹を折ってうしろへ跳ねます。', img:'ebibeya', first:'ebibeya', scenes:['ebibeya'],
+      label:'エビ', tanks:['#2f7090','#a8503a','#3a86a0']},
     {id:'kelp', ja:'ラッコとイルカの海', lead:'海藻の森と、開けた沖', text:'水面ではラッコが石で貝を割り、沖ではイルカがいきおいをつけて跳び上がります。', img:'kelp', first:'kelp', scenes:['kelp'],
       label:'ラッコとイルカ', tanks:['#3f8f8a','#3a8fa8','#2f7fb0']},
     {id:'yoru', ja:'夜の森', lead:'人が眠ると、はじまる', text:'月あかりのブナの林。幹から幹へすべるモモンガ、枝の裏を走るヤマネ、音もなく飛ぶフクロウ。', img:'yoru', first:'yoru', scenes:['yoru'],
