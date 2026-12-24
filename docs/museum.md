@@ -52,6 +52,7 @@
 | ロウニンアジ、タマカイ、シロワニ、ノコギリエイ、マダラエイ | [tunnelfish.js](../src/hall/tunnelfish.js) | 動きは [tunnelmove.js](../src/hall/tunnelmove.js) |
 | ザトウクジラ | [whale.js](../src/hall/whale.js) | 動きは [whalemove.js](../src/hall/whalemove.js)、歌の並びは [song.js](../src/hall/song.js) |
 | ハシナガイルカ | [spinner.js](../src/hall/spinner.js) | 動きは [whalemove.js](../src/hall/whalemove.js) |
+| イセエビ、アカシマシラヒゲエビ | [src/ebi/](../src/ebi/) | 形・寸法と色・動き・暮らしを分けた。体ごと向きを変えるので、`critter` に `turns` を渡す |
 | マダコ | [src/octopus/](../src/octopus/) | 形・皮膚・腕・暮らしを分けた。くわしくは[タコ](octopus.md) |
 | カワセミ、カルガモ、カメ、トンボ、サワガニ | [kawabelife.js](../src/hall/kawabelife.js) | 同じファイル |
 | クリオネなど、小さな海の八種 | [tiny.js](../src/hall/tiny.js) | 動きは [tinymove.js](../src/hall/tinymove.js) |

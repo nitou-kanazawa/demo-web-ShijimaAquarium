@@ -17,6 +17,7 @@
 | 海 | アカクラゲの触手の本数、トラフザメの大きさと卵、与那国に集まるシュモクザメの種、キンギョハナダイとイトマキヒトデの説明、クサフグの産卵、ミノカサゴの北限、イシダイの模様の変化、イソガニの大きさ、オオウミグモの呼吸 |
 | クジラの海 | 頭を下げて歌う姿勢（撮影した人の話だけで、測った資料は見つからなかった）、ハシナガイルカの食べもの |
 | タコの岩屋 | 三つの心臓と血の色、くちばしが通るすきまを抜けられる事、イソガニの説明、カゴカキダイの名前の由来と食べもの、浅い磯で群れる事 |
+| エビの岩棚 | イセエビの尾の跳ねと歩き方（同じ仲間の別の種での研究をもとにした）、体の比率（写真と博物画から読み取った） |
 | 干潟 | キバウミニナの食べ物と殻の高さ、シオマネキの求愛、ガザミのはさみの力、ボラの説明 |
 | ラッコの海 | ブルーロックフィッシュとアメリカムラサキウニの大きさ、海藻の浮き袋、ヒマワリヒトデの速さ、イルカが跳ぶ理由 |
 | 海のトンネル | シロワニの全長、ノコギリエイとマダラエイが屋根の上で休む事（水族館の展示での様子として作った） |
@@ -191,6 +192,16 @@
 | 小笠原と沖縄の冬 | [kyoto-u.ac.jp](https://www.kyoto-u.ac.jp/ja/research-news/2026-06-09-0)、[churashima.okinawa](https://churashima.okinawa/sp/en/ocrc/marine_organisms/report/1526954148) |
 | ハシナガイルカ | [en.wikipedia.org](https://en.wikipedia.org/wiki/Spinner_dolphin) |
 | 小笠原のアオウミガメ | [mlit.go.jp](https://www.mlit.go.jp/tagengo-db/R1-02257.html) |
+
+### エビの岩棚
+
+この節は、2026年12月24日に調べました。
+
+| 内容 | 資料 |
+| --- | --- |
+| イセエビが夜に動き、昼は岩のすきまや下にいる事 | [pref.tokushima.lg.jp](https://www.pref.tokushima.lg.jp/file/attachment/175826.pdf) |
+| イセエビの体つき（写真と、江戸時代の博物画） | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Panulirus_japonicus) |
+| アカシマシラヒゲエビの分布、大きさ、ひげが三組に見える事 | [en.wikipedia.org](https://en.wikipedia.org/wiki/Lysmata_amboinensis) |
 
 ### タコの岩屋
 
