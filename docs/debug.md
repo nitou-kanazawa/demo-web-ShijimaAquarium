@@ -29,6 +29,7 @@ npm run dev
 | 生きものの動きを調べる | `node tools/fauna.mjs 180 cobra,ball` |
 | タコの動きを調べる（急な動き・壊れた数） | `node tools/tako.mjs 180` |
 | 生きものを1匹ずつ撮る | `node tools/life.mjs 1280 720 cobra` |
+| 観察モードを、展示の全種で撮る | `node tools/observe.mjs reef 0 bone` |
 | あくびと突く音の大きさを測る | `node tools/sfx.mjs` |
 
 解説文は `src/info.js` にあります。
