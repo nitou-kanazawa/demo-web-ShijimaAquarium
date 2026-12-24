@@ -4,7 +4,7 @@
 
 **[ブラウザで入館する](https://nitou-kanazawa.github.io/demo-web-ShijimaAquarium/)** — 音が流れます。館内を歩き始めるまでに約 80 MB、ひと回りすると約 180 MB を読み込むので、PC と速い回線向けです。
 
-![十八のコーナーの水槽](docs/img/halls.jpg)
+![十九のコーナーの水槽](docs/img/halls.jpg)
 
 ![クジラの海、夜の森、サンゴ礁、干潟の前を歩き、海のトンネルへ入る](docs/img/aruku.gif)
 
@@ -41,7 +41,7 @@
 
 ![干潟のカニ、跳ぶイルカ、ダンクルオステウス、狩りをするフクロウ](docs/img/shin.gif)
 
-生きものごとの写真は[十八のコーナー](docs/halls.md)、滑らかな動きは[コーナーの動画](docs/halls.mp4)と、[南極の海](docs/polar.mp4)・[川辺](docs/kawabe.mp4)・[小さな海の部屋](docs/kobeya.mp4)・[干潟から夜の森まで](docs/shin.mp4)・[館内を歩く](docs/aruku.mp4)・[海のトンネル](docs/tunnel.mp4)・[クジラの海](docs/kujira.mp4)・[閉館後の館内](docs/heikan.mp4)の動画で見られます。
+生きものごとの写真は[十九のコーナー](docs/halls.md)、滑らかな動きは[コーナーの動画](docs/halls.mp4)と、[南極の海](docs/polar.mp4)・[川辺](docs/kawabe.mp4)・[小さな海の部屋](docs/kobeya.mp4)・[干潟から夜の森まで](docs/shin.mp4)・[館内を歩く](docs/aruku.mp4)・[海のトンネル](docs/tunnel.mp4)・[クジラの海](docs/kujira.mp4)・[閉館後の館内](docs/heikan.mp4)の動画で見られます。
 
 ## 日本の川
 

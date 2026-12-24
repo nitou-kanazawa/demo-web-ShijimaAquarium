@@ -6,4 +6,4 @@ await p.evaluate(()=>{const A=__app,W=A.walk;A.r.setAnimationLoop(null);window.a
 save('tn_c',await p.evaluate('at(40.6,20.9,-74)')); save('tn_in',await p.evaluate('at(48.6,21.5,88)'));
 save('tn_a',await p.evaluate("(()=>{const W=__app.walk,k=W.sea;W.sea=null;const u=at(40.6,20.9,-74);W.sea=k;return u;})()"));
 save('tn_b',await p.evaluate("(()=>{const W=__app.walk,h=W.hall;W.hall=W.blank;const u=at(40.6,20.9,-74);W.hall=h;return u;})()"));
-await p.evaluate("__app.walk.at={x:23,z:42.2,yaw:0};document.querySelector('#wmap').click()");await new Promise(f=>setTimeout(f,1700));await p.hover('.corner[data-corner=kujira]');await new Promise(f=>setTimeout(f,1200));await p.screenshot({path:'docs/img/lobby.jpg',type:'jpeg',quality:90}); await b.close();process.exit(0);
+await p.evaluate("__app.walk.at={x:23,z:42.2,yaw:0};document.querySelector('#wmap').click()");await new Promise(f=>setTimeout(f,1700));await p.hover('.corner[data-corner=takobeya]');await new Promise(f=>setTimeout(f,1200));await p.screenshot({path:'docs/img/lobby.jpg',type:'jpeg',quality:90}); await b.close();process.exit(0);

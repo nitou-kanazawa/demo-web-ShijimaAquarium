@@ -47,4 +47,4 @@
 | 海と、見る場所 | [src/hall/whalehall.js](../src/hall/whalehall.js) |
 | 歌 | [src/hall/song.js](../src/hall/song.js)、[src/sound.js](../src/sound.js) |
 
-[← 館内を歩く](building.md) ／ [作り方の入口](README.md)
+[← 館内を歩く](building.md) ／ [タコ →](octopus.md) ／ [作り方の入口](README.md)

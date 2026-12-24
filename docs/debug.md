@@ -27,6 +27,7 @@ npm run dev
 | 体の浮きを調べる | `node tools/float.mjs corn` |
 | 急な動きを調べる | `node tools/jump.mjs corn` |
 | 生きものの動きを調べる | `node tools/fauna.mjs 180 cobra,ball` |
+| タコの動きを調べる（急な動き・壊れた数） | `node tools/tako.mjs 180` |
 | 生きものを1匹ずつ撮る | `node tools/life.mjs 1280 720 cobra` |
 | あくびと突く音の大きさを測る | `node tools/sfx.mjs` |
 

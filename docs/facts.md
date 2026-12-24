@@ -16,6 +16,7 @@
 | アマゾン | ディスカスの子育て、カージナルテトラの寿命、シルバーアロワナが口で子を守る期間 |
 | 海 | アカクラゲの触手の本数、トラフザメの大きさと卵、与那国に集まるシュモクザメの種、キンギョハナダイとイトマキヒトデの説明、クサフグの産卵、ミノカサゴの北限、イシダイの模様の変化、イソガニの大きさ、オオウミグモの呼吸 |
 | クジラの海 | 頭を下げて歌う姿勢（撮影した人の話だけで、測った資料は見つからなかった）、ハシナガイルカの食べもの |
+| タコの岩屋 | 三つの心臓と血の色、くちばしが通るすきまを抜けられる事、イソガニの説明、カゴカキダイの名前の由来と食べもの、浅い磯で群れる事 |
 | 干潟 | キバウミニナの食べ物と殻の高さ、シオマネキの求愛、ガザミのはさみの力、ボラの説明 |
 | ラッコの海 | ブルーロックフィッシュとアメリカムラサキウニの大きさ、海藻の浮き袋、ヒマワリヒトデの速さ、イルカが跳ぶ理由 |
 | 海のトンネル | シロワニの全長、ノコギリエイとマダラエイが屋根の上で休む事（水族館の展示での様子として作った） |
@@ -187,6 +188,18 @@
 | 小笠原と沖縄の冬 | [kyoto-u.ac.jp](https://www.kyoto-u.ac.jp/ja/research-news/2026-06-09-0)、[churashima.okinawa](https://churashima.okinawa/sp/en/ocrc/marine_organisms/report/1526954148) |
 | ハシナガイルカ | [en.wikipedia.org](https://en.wikipedia.org/wiki/Spinner_dolphin) |
 | 小笠原のアオウミガメ | [mlit.go.jp](https://www.mlit.go.jp/tagengo-db/R1-02257.html) |
+
+### タコの岩屋
+
+この節は、2026年12月24日に調べました。
+
+| 内容 | 資料 |
+| --- | --- |
+| マダコのすみか、食べもの、大きさ、昼は巣穴にかくれる事 | [honda.co.jp](https://www.honda.co.jp/fishing/picture-book/madako/)、[pref.ibaraki.jp](https://www.pref.ibaraki.jp/nourinsuisan/suishi/teichaku/documents/r6madako.pdf) |
+| 学名（東アジアのマダコを、別の種とする事） | [jstage.jst.go.jp](https://www.jstage.jst.go.jp/article/specdiv/21/1/21_31/_article)、[tohoku.ac.jp](https://www.tohoku.ac.jp/en/press/japans_common_octopus.html) |
+| 神経の細胞の多くが腕にあり、吸盤が味を感じとる事 | [news.harvard.edu](https://news.harvard.edu/gazette/story/2020/10/octopus-suction-cups-hold-its-taste-and-touch-sensors/)、[sciencenews.org](https://www.sciencenews.org/article/octopus-taste-touch-arm-suckers) |
+| 眠りのあいだに白くなり、時々、色が変わる事（別の種での観察） | [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/33997665/) |
+| カゴカキダイのすみかと大きさ | [honda.co.jp](https://www.honda.co.jp/fishing/picture-book/kagokakidai/) |
 
 ### ラッコとイルカの海
 

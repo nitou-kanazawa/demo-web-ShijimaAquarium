@@ -12,6 +12,7 @@ export const WINDOWS=[
   {id:'higata',x:23,z:24.5,n:N,...big},{id:'shore',x:35,z:24.5,n:N,...big},
   {id:'river',x:23,z:33.5,n:S,...big},{id:'kawabe',x:35,z:33.5,n:S,...big},
   {id:'water',x:11,z:39,n:N,...big},{id:'amazon',x:35,z:39,n:N,...big},
+  {id:'takobeya',x:2.95,z:4.5,n:S,w:4.6,h:2.16},
   {id:'kujira',x:0,z:21.75,n:E,w:15.4,h:3.35},
   ...[['cobra',6.6,31.9,E],['ball',6.6,29.55,E],['gtp',6.6,27.2,E],['rattler',8.25,26.1,S],['anaconda',13.75,26.1,S],['corn',15.4,27.2,W],['gaboon',15.4,29.55,W],['aodaisho',15.4,31.9,W]].map(([id,x,z,n])=>({id,x,z,n,...sm,snake:1})) ];
 // 海のトンネル：館の東の外の海を、半円に回りこんで抜ける。窓は通路の側から同じ海をのぞく1枚。口は2つ（z の値）
@@ -19,7 +20,7 @@ export const TUNNEL={id:'tunnel',x:46,z:14.5,n:[-1,0],w:8.25,W:8.25,H:2.75,y:1.9
 const bow=n=>Array.from({length:n+1},(_,i)=>{const p=toHall(...arc((90-i*180/n)*Math.PI/180));return[p.x,p.z];});
 // 順路。床の小さな灯りと、館内図の点線
 export const ROUTE=[[[23,42.4],[23,36.25]],[[2.5,36.25],[35,36.25]],[[11,36.25],[11,21.75]],[[11,21.75],[43.5,21.75]],[[43.5,21.75],...bow(24),[43.5,7.25]],[[43.5,7.25],[2.5,7.25]],[[2.5,7.25],[2.5,36.25]]];
-export const TOUR=['river','kawabe','amazon','water','snake','kujira','yoru','reef','higata','kobeya','shore','tunnel','kelp','deep','ocean','jelly','polar','kodai'];
+export const TOUR=['river','kawabe','amazon','water','snake','kujira','yoru','reef','higata','kobeya','shore','tunnel','kelp','deep','ocean','jelly','polar','kodai','takobeya'];
 export const NODES=[[23,41],[23,36.25],[2.5,36.25],[43.5,36.25],[11,36.25],[11,33.3],[11,30],[11,25.2],[11,21.75],[2.5,21.75],[43.5,21.75],[2.5,7.25],[43.5,7.25],[23,21.75],[23,7.25],[35,36.25]],BOW=bow(12);
 // 非常口の灯り [x,z,向き]
 export const EXIT=[[23,43,0,-1],[0,36.25,1,0],[46,31.2,-1,0],[0,7.25,1,0]];
