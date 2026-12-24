@@ -4,7 +4,7 @@
 
 コードがこう分かれている理由は、[コードの設計](code.md)にあります。
 
-コーナーは「水と光」「地面と岩」「植物やサンゴ」「生きもの」の順に組み立てます。川と蛇をのぞく十六のコーナーは、同じ部品で出来ています。
+コーナーは「水と光」「地面と岩」「植物やサンゴ」「生きもの」の順に組み立てます。川と蛇をのぞく十七のコーナーは、同じ部品で出来ています。
 
 1. `src/hall/` に、コーナーのファイルを 1 つ作る（[reefhall.js](../src/hall/reefhall.js) が見本）
 2. [src/hall/index.js](../src/hall/index.js) の一覧に足す
@@ -46,11 +46,13 @@
 | イルカ、アザラシ、海藻の森の生きもの | [kelplife.js](../src/hall/kelplife.js) | 同じファイル |
 | トビハゼ、シオマネキなど、干潟の生きもの | [higatalife.js](../src/hall/higatalife.js) | 同じファイル |
 | アノマロカリス、首長竜、アンモナイトなど | [kodailife.js](../src/hall/kodailife.js) | 同じファイル |
+| キツネ | [kitsune/](../src/kitsune/) | 形・毛・動き・暮らしの四つに分けた |
 | モモンガ、ヤマネ、アカネズミ | [komono.js](../src/hall/komono.js) | 動きは [yorumove.js](../src/hall/yorumove.js) |
 | フクロウ、コウモリ、ガ | [yorulife.js](../src/hall/yorulife.js) | 動きは [yorumove.js](../src/hall/yorumove.js) |
 | ロウニンアジ、タマカイ、シロワニ、ノコギリエイ、マダラエイ | [tunnelfish.js](../src/hall/tunnelfish.js) | 動きは [tunnelmove.js](../src/hall/tunnelmove.js) |
 | ザトウクジラ | [whale.js](../src/hall/whale.js) | 動きは [whalemove.js](../src/hall/whalemove.js)、歌の並びは [song.js](../src/hall/song.js) |
 | ハシナガイルカ | [spinner.js](../src/hall/spinner.js) | 動きは [whalemove.js](../src/hall/whalemove.js) |
+| マダコ | [src/octopus/](../src/octopus/) | 形・皮膚・腕・暮らしを分けた。くわしくは[タコ](octopus.md) |
 | カワセミ、カルガモ、カメ、トンボ、サワガニ | [kawabelife.js](../src/hall/kawabelife.js) | 同じファイル |
 | クリオネなど、小さな海の八種 | [tiny.js](../src/hall/tiny.js) | 動きは [tinymove.js](../src/hall/tinymove.js) |
 
@@ -60,7 +62,7 @@
 
 ## 館内図と、歩ける館内
 
-![館内図と、十八のコーナー](img/lobby.jpg)
+![館内図と、十九のコーナー](img/lobby.jpg)
 
 二つとも、[src/plan.js](../src/plan.js) の間取りから出来ます。仕組みは[館内を歩く](building.md)にあります。
 
@@ -83,6 +85,12 @@
 | 解説の文章 | [info.js](../src/river/info.js) |
 
 魚は「行きたい速さから、水の流れを引いた向き」へ体を向けます。そのため、流れの中で同じ場所に留まろうとすると、自然に頭が上流を向きます。
+
+## 縦向きの画面
+
+縦長の画面では、水槽の全体を収めると帯のように細くなります。そこで「全景」では水槽を高さいっぱいに写し、横へなぞって見て回ります。触るまでは、ゆっくり左右へ流れます。端末で「動きを減らす」を選んでいる時は、流れません。
+
+![左から、サンゴ礁の前と後、南極の海の前と後](img/phone-tall.jpg)
 
 ## 確かめる道具
 

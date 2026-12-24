@@ -31,4 +31,4 @@
 | フクロウ、コウモリ、ガ | [yorulife.js](../src/hall/yorulife.js) |
 | 枝の上の動き、滑空、狩り | [yorumove.js](../src/hall/yorumove.js) |
 
-[← ペンギンとカワウソ](swimmers.md) ／ 次: [水の見せ方](water.md)
+[← ペンギンとカワウソ](swimmers.md) ／ 次: [毛並み](fur.md)

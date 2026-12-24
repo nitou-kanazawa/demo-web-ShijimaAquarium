@@ -23,10 +23,17 @@ npm run dev
 | --- | --- |
 | 音と操作を通しで確かめる | `node tools/ui.mjs` |
 | 速さを測る | `node tools/perf.mjs` |
+| 開くたびに配置が変わらないかを確かめる | `node tools/same.mjs corn yoru` |
+| 魚どうしの関わりを数える | `node tools/society.mjs 20` |
 | 体の浮きを調べる | `node tools/float.mjs corn` |
 | 急な動きを調べる | `node tools/jump.mjs corn` |
 | 生きものの動きを調べる | `node tools/fauna.mjs 180 cobra,ball` |
+| タコの動きを調べる（急な動き・壊れた数） | `node tools/tako.mjs 180` |
 | 生きものを1匹ずつ撮る | `node tools/life.mjs 1280 720 cobra` |
+| 名前から寄った時、隠れずに見えているかを測る | `node tools/sight.mjs reef` |
+||||||| 9faad1b
+| 生きものどうしが重なっていないかを数える | `node tools/overlap.mjs water shore` |
+| 観察モードを、展示の全種で撮る | `node tools/observe.mjs reef 0 bone` |
 | あくびと突く音の大きさを測る | `node tools/sfx.mjs` |
 
 解説文は `src/info.js` にあります。

@@ -32,15 +32,25 @@
     <p class="state" aria-live="polite"></p>
   </header>
   <div id="ways"><button id="back" title="この水槽の前の通路に戻って歩く（W）">館内を歩く</button><button id="map" title="館内図へ戻る（Esc）">館内図</button></div>
+  <p id="key" aria-hidden="true"><i style="--c:#ff6a4a">ねらう</i><i style="--c:#cfe0ff">こわがる</i><i style="--c:#ffc04a">追いはらう</i><i style="--c:#58f0a0">掃除</i></p>
   <nav id="rail" aria-label="水槽を選ぶ"></nav>
   <div id="tools">
     <button id="act" class="act"></button>
+    <button id="act2" aria-pressed="false" title="いま、だれがだれを見ているかを、光の線で見せる（R）" hidden></button>
     <button id="yawn" class="sn" title="口を大きく開けるようすを見る（Y）">あくび</button>
     <div class="seg rv" id="vw" role="group" aria-label="見る場所"></div>
     <div class="seg sn" role="group" aria-label="視点"><button data-view="wide">全景</button><button data-view="body">全身</button><button data-view="head">頭部</button><button data-view="life" title="同じ水槽の生きものを近くで見る。もう一度押すと次へ（B）">生きもの</button></div>
+    <button id="watch" title="部位に寄る・ゆっくり見る・骨や動きの線を重ねる（O）">観察する</button>
     <button id="night" aria-pressed="false" title="昼と夜を切り替える（N）">夜にする</button>
     <button id="info" aria-pressed="false" title="解説を開く（I）">解説</button>
     <button id="more" aria-pressed="false" title="音と設定">設定</button>
+  </div>
+  <div id="obs" role="group" aria-label="観察モード">
+    <p class="lg" aria-live="polite"></p>
+    <div class="ro"><span>寄る</span><div id="opart" role="group" aria-label="寄る所"></div></div>
+    <div class="ro"><span>速さ</span><div id="orate" role="group" aria-label="速さ"><button data-r="1">ふつう</button><button data-r="0.25">1/4</button><button data-r="0.125">1/8</button><button data-r="0" title="とめる・動かす（P）">とめる</button><button id="ostep" title="とめたまま、少しだけ進める（.）">コマ送り</button></div></div>
+    <div class="ro"><span>重ねる</span><div id="olay" role="group" aria-label="重ねる線"><button data-l="none">なし</button><button data-l="bone">骨</button><button data-l="move">動き</button></div></div>
+    <button id="oend" title="観察をやめる（O・Esc）">観察をやめる</button>
   </div>
 </main>
 
@@ -63,8 +73,8 @@
     <span>左右を反転</span><input type="checkbox" data-drag="hall.x" aria-label="館内・トンネルで、左右を反転"><input type="checkbox" data-drag="tank.x" aria-label="ほかの水槽で、左右を反転">
     <span>上下を反転</span><input type="checkbox" data-drag="hall.y" aria-label="館内・トンネルで、上下を反転"><input type="checkbox" data-drag="tank.y" aria-label="ほかの水槽で、上下を反転">
     <span>感度</span><p><input type="range" min="0.3" max="3" step="0.1" data-drag="hall.s" aria-label="館内・トンネルの感度"><output></output></p><p><input type="range" min="0.3" max="3" step="0.1" data-drag="tank.s" aria-label="ほかの水槽の感度"><output></output></p></div>
-  <dl class="rv"><dt>ドラッグ</dt><dd>水槽に沿って歩く</dd><dt>ホイール</dt><dd>近づく</dd><dt>← →</dt><dd>となりの場所、となりの生きものへ</dd><dt>1 – 4</dt><dd>全景と、それぞれの場所</dd><dt>スペース</dt><dd>えさや灯りなど、その水槽のしかけ</dd><dt>H</dt><dd>文字を隠す</dd><dt>Esc</dt><dd>館内図へ戻る</dd></dl>
-  <dl class="sn"><dt>1 – 8</dt><dd>水槽を選ぶ</dd><dt>← →</dt><dd>となりの水槽へ</dd><dt>V</dt><dd>視点を変える</dd><dt>スペース</dt><dd>その種らしい行動</dd><dt>Y</dt><dd>あくび</dd><dt>B</dt><dd>ほかの生きものを順に見る</dd><dt>H</dt><dd>文字を隠す</dd><dt>ドラッグ・ホイール</dt><dd>のぞき込む・近づく</dd><dt>頭のそばを指す</dt><dd>蛇がこちらに気づく</dd><dt>Esc</dt><dd>館内図へ戻る</dd></dl>
+  <dl class="rv"><dt>ドラッグ</dt><dd>水槽に沿って歩く</dd><dt>ホイール</dt><dd>近づく</dd><dt>← →</dt><dd>となりの場所、となりの生きものへ</dd><dt>1 – 4</dt><dd>全景と、それぞれの場所</dd><dt>スペース</dt><dd>えさや灯りなど、その水槽のしかけ</dd><dt>O</dt><dd>観察する（寄る・ゆっくり・骨と動き）</dd><dt>H</dt><dd>文字を隠す</dd><dt>Esc</dt><dd>館内図へ戻る</dd></dl>
+  <dl class="sn"><dt>1 – 8</dt><dd>水槽を選ぶ</dd><dt>← →</dt><dd>となりの水槽へ</dd><dt>V</dt><dd>視点を変える</dd><dt>スペース</dt><dd>その種らしい行動</dd><dt>Y</dt><dd>あくび</dd><dt>O</dt><dd>観察する（寄る・ゆっくり・骨と動き）</dd><dt>B</dt><dd>ほかの生きものを順に見る</dd><dt>H</dt><dd>文字を隠す</dd><dt>ドラッグ・ホイール</dt><dd>のぞき込む・近づく</dd><dt>頭のそばを指す</dt><dd>蛇がこちらに気づく</dd><dt>Esc</dt><dd>館内図へ戻る</dd></dl>
   <p class="cred">生きものの形・模様・動きは、すべてプログラムで生成しています。風景の素材は Poly Haven、環境音は BigSoundBank（いずれも CC0）。</p>
 </aside>
 <script type="module" src="/src/main.js"></script>
