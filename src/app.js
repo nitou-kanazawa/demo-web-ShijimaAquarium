@@ -8,11 +8,11 @@ import {buildTank,HABITATS} from './env/habitats.js';
 import {uTime,uBody,uDark,uAir,texture,hdr,LITE} from './env/kit.js';
 import {buildFauna} from './fauna/index.js';
 import {clamp,lerp,smooth} from './snake/shape.js';
-import {Observe} from './observe.js'; import {HALLS} from './hall/index.js'; import {toSea} from './hall/tunnelgeo.js';
+import {Observe} from './observe.js'; import { Sight } from './sight.js'; import {HALLS} from './hall/index.js'; import {toSea} from './hall/tunnelgeo.js';
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 export class App{
   constructor(canvas,q){ this.q=q; const r=this.r=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'}); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFShadowMap; r.toneMapping=THREE.NoToneMapping; r.info.autoReset=true;
-    this.pipe=new Pipeline(r,LITE); this.obs=new Observe(this); this.cam=new THREE.PerspectiveCamera(30,1,.05,50); this.view={az:0,el:.05,zoom:1,mode:'wide',tx:0,ty:0,tz:0}; this.cur={x:0,y:0,z:0,tx:0,ty:0,tz:0,f:30,foc:2,init:false}; this.night=0;this.nightT=0; this.fade=0;this.fadeT=1; this.time=0; this.auto=!+q.get('q')&&!q.has('t');this.quality=+q.get('q')||1;this.rs=1;this.iv=[]; this.pipe.fx=q.get('fx')!=='0';
+    this.pipe=new Pipeline(r,LITE); this.obs=new Observe(this);this.sight=new Sight(this); this.cam=new THREE.PerspectiveCamera(30,1,.05,50); this.view={az:0,el:.05,zoom:1,mode:'wide',tx:0,ty:0,tz:0}; this.cur={x:0,y:0,z:0,tx:0,ty:0,tz:0,f:30,foc:2,init:false}; this.night=0;this.nightT=0; this.fade=0;this.fadeT=1; this.time=0; this.auto=!+q.get('q')&&!q.has('t');this.quality=+q.get('q')||1;this.rs=1;this.iv=[]; this.pipe.fx=q.get('fx')!=='0';
     this.mouse={x:0,y:0,sx:0,sy:0}; addEventListener('resize',()=>this.resize()); this.resize(); this.bind(canvas); this.last=performance.now(); r.setAnimationLoop(()=>this.frame()); }
   resize(){this.walk&&setTimeout(()=>this.walk.resize());const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,1.5)*(this.quality>=1?1:.75)*this.rs;this.r.setPixelRatio(1);this.r.setSize(Math.round(w*pr),Math.round(h*pr),false);this.pipe.size(w,h,pr);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();}
   // ドラッグの向きと感度。hall は館内と海のトンネル（見回す）、tank はほかの水槽（のぞく）。x・y は 1 か、反転の -1
