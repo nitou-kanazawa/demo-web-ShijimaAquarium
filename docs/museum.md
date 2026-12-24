@@ -46,6 +46,7 @@
 | イルカ、アザラシ、海藻の森の生きもの | [kelplife.js](../src/hall/kelplife.js) | 同じファイル |
 | トビハゼ、シオマネキなど、干潟の生きもの | [higatalife.js](../src/hall/higatalife.js) | 同じファイル |
 | アノマロカリス、首長竜、アンモナイトなど | [kodailife.js](../src/hall/kodailife.js) | 同じファイル |
+| キツネ | [kitsune/](../src/kitsune/) | 形・毛・動き・暮らしの四つに分けた |
 | モモンガ、ヤマネ、アカネズミ | [komono.js](../src/hall/komono.js) | 動きは [yorumove.js](../src/hall/yorumove.js) |
 | フクロウ、コウモリ、ガ | [yorulife.js](../src/hall/yorulife.js) | 動きは [yorumove.js](../src/hall/yorumove.js) |
 | ロウニンアジ、タマカイ、シロワニ、ノコギリエイ、マダラエイ | [tunnelfish.js](../src/hall/tunnelfish.js) | 動きは [tunnelmove.js](../src/hall/tunnelmove.js) |
