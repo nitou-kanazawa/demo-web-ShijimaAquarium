@@ -32,6 +32,7 @@
 | `bash docs/figures/two-film.sh` | 川辺と、小さな海の部屋の動画と GIF |
 | `node docs/figures/steps.mjs` | コーナーを組み立てる四段階の絵 |
 | `bash docs/figures/halls-film.sh` | コーナーの動画と GIF |
+| `node docs/figures/observe-film.mjs cobra` | 観察モードの場面。`gaboon`・`ocean`・`reef` も録ってから、`join` で動画と GIF にする |
 | `node docs/figures/op.mjs` | 操作の GIF |
 
 `shots.mjs head,wing` や `tech.mjs head,wing` のように、名前を渡すとその図だけを作ります。
