@@ -23,6 +23,7 @@ npm run dev
 | --- | --- |
 | 音と操作を通しで確かめる | `node tools/ui.mjs` |
 | 速さを測る | `node tools/perf.mjs` |
+| 開くたびに配置が変わらないかを確かめる | `node tools/same.mjs corn yoru` |
 | 体の浮きを調べる | `node tools/float.mjs corn` |
 | 急な動きを調べる | `node tools/jump.mjs corn` |
 | 生きものの動きを調べる | `node tools/fauna.mjs 180 cobra,ball` |
