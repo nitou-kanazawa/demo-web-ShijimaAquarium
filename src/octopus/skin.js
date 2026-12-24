@@ -44,12 +44,15 @@ export function skinMat(r,U,{id='octo'}={}){ const T=tiles(r),m=new THREE.MeshPh
       vec4 a=texture2D(tNm,uA),b=texture2D(tNm,uB),c0=texture2D(tNm,uC),n1=a*bw.x+b*bw.y+c0*bw.z;
       vec2 A=(a.xy-.5)*2.*bw.x,B=(b.xy-.5)*2.*bw.y,C=(c0.xy-.5)*2.*bw.z; vec3 G=vec3(0.,A.y,A.x)+vec3(B.x,0.,B.y)+vec3(C.x,C.y,0.);
       vec4 a2=texture2D(tNm,uA*.29+.3),b2=texture2D(tNm,uB*.29+.3),c2=texture2D(tNm,uC*.29+.3),n2=a2*bw.x+b2*bw.y+c2*bw.z; A=(a2.xy-.5)*2.*bw.x;B=(b2.xy-.5)*2.*bw.y;C=(c2.xy-.5)*2.*bw.z; vec3 G2=vec3(0.,A.y,A.x)+vec3(B.x,0.,B.y)+vec3(C.x,C.y,0.);
+      // 広げた姿とくらべて、いちばん伸びた向き・縮んだ向きに何倍か。強く伸びた膜は薄くなめらかになるので、一緒に伸びた細かい模様は消す
+      float tz=0.; { vec3 a=dFdx(P),b=dFdy(P),A=dFdx(vWp),B=dFdy(vWp); float E=dot(a,a),F=dot(a,b),G=dot(b,b),d=max(E*G-F*F,1e-24),e=dot(A,A),f=dot(A,B),g=dot(B,B); float tr=(G*e-2.*F*f+E*g)/d,dt=max(e*g-f*f,0.)/d,h=sqrt(max(tr*tr*.25-dt,0.)),mx=sqrt(tr*.5+h),mn=sqrt(max(tr*.5-h,0.)); tz=max(ss(1.45,2.5,mx),ss(.42,.20,mn))*arm*ss(.15,.60,vPt.w); }
+      n1=mix(n1,vec4(.5,.5,.12,.5),tz);n2=mix(n2,vec4(.5,.5,.12,.5),tz);
       // 縮んだ所は、しわが深くなる。伸びた所は、なめらかになる
-      float str=clamp(vSt,-.6,.9),sq=clamp(1.+str*1.5,.35,2.2); float smoothOral=mix(1.,.30,oral); gG=(G*.80*(.55+.6*uRough)*sq+G2*.95*uRough*mix(1.,.45,arm))*smoothOral*mix(1.,.45,vPt.w*arm);
+      float str=clamp(vSt,-.6,.9),sq=clamp(1.+str*1.5,.35,2.2); float smoothOral=mix(1.,.30,oral); gG=(G*.80*(.55+.6*uRough)*sq+G2*.95*uRough*mix(1.,.45,arm))*smoothOral*mix(1.,.45,vPt.w*arm)*(1.-.92*tz);
       // 模様：大きなまだら → 区画ごとの濃さ → 溝
       // 治った傷：細かなでこぼこが消えて、色の粒の少ない、白っぽいすじが残る
       float cut=0.,rim=0.; vec3 Pj=P+.0009*(vec3(nq(P*420.),nq(P*420.+5.),nq(P*420.+11.))-.5); for(int i=0;i<9;i++){vec3 q=Pj-uCut[i].xyz;float l=uCut[i].w,t=clamp(dot(q,uCutD[i].xyz),-l,l),r=length(q-uCutD[i].xyz*t)/(uCutD[i].w*(1.15-.8*t*t/max(l*l,1e-8)));cut=max(cut,ss(1.1,.55,r));rim=max(rim,ss(2.4,1.2,r)*ss(.8,1.2,r));} gG*=1.-.8*cut;
-      vec3 Pw=P+uInd+.010*(vec3(nq(P*60.),nq(P*60.+9.),nq(P*60.+17.))-.5); float m1=nq(Pw*30.+3.)*.52+nq(Pw*71.+7.)*.48,m2=nq(Pw*150.)*.55+nq(P*330.)*.45; float mo=ss(.30,.70,m1+.42*(m2-.5));
+      vec3 Pw=P+uInd+.010*(vec3(nq(P*60.),nq(P*60.+9.),nq(P*60.+17.))-.5); float m1=nq(Pw*30.+3.)*.52+nq(Pw*71.+7.)*.48,m2=mix(nq(Pw*150.)*.55+nq(P*330.)*.45,.5,tz); m1=mix(m1,.5,tz*.35); float mo=ss(.30,.70,m1+.42*(m2-.5));
       float net=ss(.40,.52,abs(nq(P*38.+20.)-.5)*2.+.25*(m2-.5)); // 網目
       float D=uTone+uMott*((mo-.5)*.62+(1.-net)*.20*0.+(n1.w-.5)*.34+(n2.w-.5)*.22)+n1.z*.14*uMott;
       // 傷の跡
@@ -57,8 +60,8 @@ export function skinMat(r,U,{id='octo'}={}){ const T=tiles(r),m=new THREE.MeshPh
       // 流れる色の波（uWave：位相・強さ・細かさ・腕まで届くか）
       float wv=length(P.xz)*uWave.z-P.y*uWave.z*.8; D+=uWave.y*(.5+.5*sin(wv*6.283-uWave.x))*mix(1.,uWave.w,arm); D-=uPale*.9; D-=uWeb*arm*ss(.40,.05,s)*.9; D=mix(D,min(D,.0)+max(D,0.)*.30,cut);
       vec3 under=mix(vec3(.60,.52,.42),vec3(.70,.69,.62),white); under=mix(under,vec3(.40,.50,.47),.35*ss(.2,.75,n1.z)); // 溝には、青みがかった照り返し
-      vec3 ora=vec3(.66,.47,.38)*(.82+.3*m2); D=mix(D,D*.35-.03,oral); D=mix(D,D*.55,fun*.6); under=mix(under,ora,oral);
-      vec2 dA=uA*1.7,dB=uB*1.7,dC=uC*1.7; vec3 F=texture2D(tDt,dA).xyz*bw.x+texture2D(tDt,dB).xyz*bw.y+texture2D(tDt,dC).xyz*bw.z; { float mx=max(bw.x,max(bw.y,bw.z));F=mx==bw.x?texture2D(tDt,dA).xyz:mx==bw.y?texture2D(tDt,dB).xyz:texture2D(tDt,dC).xyz; } float lod=length(fwidth(Q))*1.7*75.*.5;
+      vec3 ora=vec3(.66,.47,.38)*(.82+.3*m2); D=mix(D,D*.62-.03,tz);D=mix(D,D*.35-.03,oral); D=mix(D,D*.55,fun*.6); under=mix(under,ora,oral);
+      vec2 dA=uA*1.7,dB=uB*1.7,dC=uC*1.7; vec3 F=texture2D(tDt,dA).xyz*bw.x+texture2D(tDt,dB).xyz*bw.y+texture2D(tDt,dC).xyz*bw.z; { float mx=max(bw.x,max(bw.y,bw.z));F=mx==bw.x?texture2D(tDt,dA).xyz:mx==bw.y?texture2D(tDt,dB).xyz:texture2D(tDt,dC).xyz; } float lod=length(fwidth(Q))*1.7*75.*.5+tz*2.;
       vec3 c=pigment(max(D,0.),F,lod,uRed+.35*(m1-.5),uGreen*ss(.35,.7,nq(P*17.+60.)),under); c*=1.-.24*n1.z*(1.-oral)-.10*n2.z; if(mou>.5){c=mix(c,vec3(.56,.30,.24),ss(.35,.8,s)*.6);c=mix(c,vec3(.035,.018,.012),ss(.90,.95,s));} if(fun>.5)c*=mix(1.,.10,ss(.76,.84,s));
       gThin=vPt.w; gAlb=c; c=mix(c,vec3(.62,.47,.40),cut*.35*(1.-oral)); gRo=mix(.52,.40,oral)-.08*cut+.10*n1.z-.06*white; gCo=.55+.45*n1.w; diffuseColor.rgb=max(c,0.); }`)
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=gRo;')
