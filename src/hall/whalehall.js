@@ -13,7 +13,7 @@ export async function build(r,{fauna=true}={}){ const f=[.0030,.080,.205];
   if(fauna){ const M=S.move=whaleMove({wy:WY},fx),one=(step,o={})=>({n:1,way:'cruise',box:[-.2,.2,.4,.6,-.2,.2],v:.1,big:1,ex:.10,fear:.30,sz:[1,1],step,view:.60,look:.20,r0:1,nap:0,...o});
     const LIFE={haha:one(M.haha),ko:one(M.ko,{view:.80,look:.12}),osu:one(M.osu),hashi:{n:9,way:'cruise',box:[-.6,.6,.4,.9,-.4,.6],v:1.6,big:1,ex:.2,sz:[.90,1.06],step:M.hashi,view:1.15,nap:0},kame:{n:1,way:'cruise',box:[-.80,.80,.10,.50,.10,.70],v:.34,min:.2,turn:.7,big:1,fear:.3,ex:.45,f:[.28,.55],amp:.75,bank:.4,pit:.5,wallm:.5,polite:1,sz:[1,1],step:kame,view:1.3}};
     const FI={...WHALES,hashi:{id:'hashi',len:.49,solid:1,belly:.1},kame:{id:'kame',len:.29,solid:1,belly:.16}};
-    S.shoal=new Swim(r,S.scene,{size:SIZE,floor:g,top:WY-.02,solids:[]},FI,LIFE,{seed:11,make:{haha:buildWhale,ko:buildWhale,osu:buildWhale,hashi:buildHashinaga,kame:buildTurtle}}); S.act=()=>M.sing(); const sh=S.shoal,pk=sh.pick;sh.pick=(id,skip)=>{if(id==='osu')M.sing();return pk.call(sh,id,skip);}; }
+    S.shoal=await Swim.make(r,S.scene,{size:SIZE,floor:g,top:WY-.02,solids:[]},FI,LIFE,{seed:11,make:{haha:buildWhale,ko:buildWhale,osu:buildWhale,hashi:buildHashinaga,kame:buildTurtle}}); S.act=()=>M.sing(); const sh=S.shoal,pk=sh.pick;sh.pick=(id,skip)=>{if(id==='osu')M.sing();return pk.call(sh,id,skip);}; }
   return S; }
 let last=null;
 // 1頭を追う時は、窓を抜けて海の中から見る。返すのは窓からの距離（負=海の中）。母親の体の中や裏には入らない

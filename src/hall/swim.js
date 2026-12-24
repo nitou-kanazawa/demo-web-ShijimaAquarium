@@ -1,21 +1,23 @@
 // 自由に泳ぐ生きものたち。大群（いわし）、渦を巻く群れ、大きな魚の回遊、底で休む魚、岩や珊瑚に居つく魚を1つの仕組みで動かす
 import * as THREE from 'three';
-import {clamp,lerp,smooth} from '../snake/shape.js'; import {rng} from '../snake/headScales.js'; import {buildFishMesh,uFish} from '../river/body.js';
+import {clamp,lerp,smooth} from '../snake/shape.js'; import {rng} from '../snake/headScales.js'; import {buildFishMesh,uFish,warmFish} from '../river/body.js';
 const TAU=Math.PI*2,damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const _o=new THREE.Vector3(),_v=new THREE.Vector3(),_w=new THREE.Vector3(),_q=new THREE.Quaternion(),_e=new THREE.Euler(0,0,0,'YXZ'),_s=new THREE.Vector3(),_m=new THREE.Matrix4();
 // LIFE の書き方： n=数 way=ふるまい box=[x0,x1,y0,y1,z0,z1](窓の左下手前を基準にした -1〜1 / 高さは 0〜1) v=ふだんの速さ(体長/秒) turn=曲がる速さ f=[尾を振る回数の基本, 速さぶん] ex=体のまわりの余白(体長の割合)
 // 夜の眠り：昼に動く小さめの魚は、夜になると岩かげや底の近くへ降りて、その場に浮いて休む（nap:0 で休まない）
 // way: bait=大群 mill=輪になって回る school=小さな群れ orbit=大きく周る cruise=回遊 site=居つき perch=底にとまる rest=底で休み、ときどき泳ぐ
 export class Swim{
-  constructor(r,scene,env,FISH,LIFE,{seed=5,make={}}={}){ this.env=env;this.R=rng(seed*91+7);this.list=[];this.by={};this.mesh={};this.bait=[];this.big=[];this.g=new THREE.Group();this.t=0;this.events=[];this.food=null; const R=this.R,[W,H,D]=env.size;
+  constructor(r,scene,env,FISH,LIFE,{seed=5,make={},later=null}={}){ this.env=env;this.R=rng(seed*91+7);this.list=[];this.by={};this.mesh={};this.bait=[];this.big=[];this.g=new THREE.Group();this.t=0;this.events=[];this.food=null; const R=this.R,[W,H,D]=env.size;
     for(const id in LIFE){ const c=LIFE[id],sp=FISH[id],L=[];c.solid=sp.solid;const B=c.box||[-1,1,.1,.9,-1,1]; c.b=[B[0]*W/2,B[1]*W/2,B[2],B[3],B[4]*D/2,B[5]*D/2];
       for(let i=0;i<c.n;i++){ const a={id,c,S:sp,i,L:sp.len*lerp(c.sz?.[0]??.85,c.sz?.[1]??1.12,R()),pos:new THREE.Vector3(),v:new THREE.Vector3(),yaw:R()*TAU,pitch:0,roll:0,yr:0,bend:0,sp:0,ph:R()*TAU,pp:R()*TAU,amp:.3,pec:sp.solid?1:.5,dor:.6,gill:0,jaw:0,seed:R(),tone:lerp(.86,1.12,R()),tg:new THREE.Vector3(),mode:'go',tm:R()*6,dart:0,al:1};
         if(c.way==='site'){ const s=c.sites?c.sites[i%c.sites.length]:null; a.home=s?new THREE.Vector3(...s):new THREE.Vector3(); if(!s)this.spot(a,a.home); a.pos.set(a.home.x+(R()-.5)*c.r*2,a.home.y+(R()-.5)*c.r,a.home.z+(R()-.5)*c.r*2); }
         else for(let t=0;t<40;t++){this.spot(a,a.pos);if(c.way==='bait'||L.every(b=>b.pos.distanceTo(a.pos)>(a.L+b.L)*.45))break;}
         if(c.way==='orbit'){a.th=R()*TAU+i*TAU/c.n;a.dir=c.dir??1;this.ring(a,a.th,a.pos);a.pos.y=this.yOf(a);} if(c.way==='mill'){a.th=R()*TAU;a.mr=lerp(.35,1,Math.sqrt(R()));a.my=R()-.5;} if(c.way==='perch'||c.way==='rest'){a.mode='sit';a.pos.y=this.floor(a.pos.x,a.pos.z)+a.L*(sp.belly??.1);a.tm=R()*(c.stay?.[1]??10);if(!c.face)a.yaw=(R()<.5?-1:1)*1.57+(R()-.5)*1.5;} a.tg.copy(a.pos); L.push(a);this.list.push(a); }
       this.by[id]=L; if(c.way==='bait')this.herd(id,L,c); if(c.big)this.big.push(...L);
-      if(r){ const mk=(q,n)=>(make[id]||buildFishMesh)(r,q,n,{size:c.tex??(sp.len>.5?2048:1024),env}); const M=mk(c.way==='bait'?{...sp,low:1,nS:26,nT:9}:sp,c.n);this.g.add(M.g);this.mesh[id]={M,A:L}; if(c.way==='bait'){const X=mk({...sp,id:sp.id+'H'},40);this.g.add(X.g);this.mesh[id].X=X;} } }
+      if(r){ const go=()=>{ const mk=(q,n)=>(make[id]||buildFishMesh)(r,q,n,{size:c.tex??(sp.len>.5?2048:1024),env}); const M=mk(c.way==='bait'?{...sp,low:1,nS:26,nT:9}:sp,c.n);this.g.add(M.g);this.mesh[id]={M,A:L}; if(c.way==='bait'){const X=mk({...sp,id:sp.id+'H'},40);this.g.add(X.g);this.mesh[id].X=X;} }; later?later.push(go):go(); } }
     scene?.add(this.g); }
+  // 画面を止めずに作る：焼くシェーダーを先にまとめて組み立て、体は1種ずつ、間に画面を描かせながら作る
+  static async make(r,scene,env,FISH,LIFE,o={}){ const L=[],sw=new Swim(r,scene,env,FISH,LIFE,{...o,later:L}); if(!r)return sw; const K=Object.keys(LIFE),mk=[...new Set(K.map(id=>o.make?.[id]).filter(Boolean))]; const done=await warmFish(r,K.filter(id=>!o.make?.[id]&&FISH[id].skin).map(id=>FISH[id]),mk.flatMap(m=>m.mats?.()||[])); for(const m of mk)await m.prep?.(); for(const f of L){f();await new Promise(q=>setTimeout(q));} done(); return sw; }
   floor(x,z){ const [W,,D]=this.env.size; return this.env.floor(clamp(x,-W/2+.01,W/2-.01),clamp(z,-D/2+.01,D/2-.01)); }
   yOf(a,f=lerp(.3,.7,this.R())){ const b=a.c.b,l=this.floor(a.pos.x,a.pos.z); return l+(this.env.top-l)*lerp(b[2],b[3],f); }
   ring(a,th,o){ const c=a.c,b=c.b; o.x=(b[0]+b[1])/2+Math.cos(th)*(b[1]-b[0])/2*(c.wob?1-.12*Math.sin(th*1.7+a.seed*9):1); o.z=(b[4]+b[5])/2+Math.sin(th)*(b[5]-b[4])/2; return o; }

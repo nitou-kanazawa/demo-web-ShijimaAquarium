@@ -23,7 +23,7 @@ export async function build(r,{fauna=true}={}){ const [W,H,D]=SIZE,f=[.0035,.050
     LIFE.dunkle.step=function(a,dt,n){ roam(this,a,dt,n,{cx:-1.4,rx:1.95,cz:.55,rz:1.05,y:3.05,dy:.55,v:.50,turn:.70,lead:.95,bank:.35,bend:1.1,f0:.16,f1:1.5,amp:.85,dir:-1}); a.bt=(a.bt??6)-dt; if(a.bt<0){a.bt=14+this.R()*18;a.bite=1.15;} if(a.bite>0){a.bite-=dt;const u=1.15-a.bite;a.jaw=u<.28?smooth(.10,.28,u):u<.62?1:1-smooth(.62,.72,u);if(u>.62&&!a.sn){a.sn=1;this.events.push(['snap',a.pos.x]);}} else {a.sn=0;a.jaw=.06+.05*Math.sin(this.t*.9);} };
     LIFE.clado.step=function(a,dt,n){const i=a.i;roam(this,a,dt,n,{cx:-1.4+.12*(i-1.5),rx:1.75+.16*(i%3),cz:.35,rz:1.15+.14*i,y:[1.75,4.35,1.95,4.55][i],dy:.28,v:.60+.05*i,turn:1.0,lead:.9,bank:.4,bend:.8,f0:.30,f1:1.1,amp:.9,dir:i%2?1:-1});a.jaw=.05;};
     LIFE.anomalo.step=function(a,dt,n){ this.step(a,dt,n); a.jaw=Math.max(0,Math.sin(this.t*.31+a.seed*20)-.55)*2; a.ph+=dt*1.6; };
-    S.shoal=new Swim(r,S.scene,{size:SIZE,floor:k.surf,top:H-.05,solids},sp,LIFE,{seed:59,make}); S.act=()=>{for(const a of S.shoal.by.dunkle)a.bt=0;}; }
+    S.shoal=await Swim.make(r,S.scene,{size:SIZE,floor:k.surf,top:H-.05,solids},sp,LIFE,{seed:59,make}); S.act=()=>{for(const a of S.shoal.by.dunkle)a.bt=0;}; }
   return S; }
 // 大きな生きものの泳ぎ：区画の中の楕円を、いつも少し先を見ながら回る。ときどき向きを変え、上下にもうねる
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));

@@ -71,12 +71,8 @@ function run(renderer,mat,w,h,srgb,tiles=8,float=false){
   for(let i=0;i<tiles;i++){ if(i===tiles-1&&!float) rt.texture.generateMipmaps=true; const x0=Math.floor(w*i/tiles),x1=Math.floor(w*(i+1)/tiles); rt.scissor.set(x0,0,x1-x0,h); renderer.setRenderTarget(rt); const ac=renderer.autoClear; renderer.autoClear=false; renderer.render(scn,cam); renderer.autoClear=ac; renderer.getContext().flush(); }
   renderer.setRenderTarget(old); return rt;
 }
-export function bakeSnake(renderer,shape,quality=1){
-  const spec=shape.spec,U=uniformsFor(shape);
-  const maxT=Math.min(renderer.capabilities.maxTextureSize,16384);
-  const W=Math.min(maxT,Math.round(16384*quality)),HH=(spec.scale.rows>40?2048:1024)*(quality<.6?.5:1);
-  const pat=spec.glsl;
-  const body=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:VS,uniforms:U,depthTest:false,depthWrite:false,fragmentShader:COMMON+BODY_FN+pat+/*glsl*/`
+// 模様を焼く2つの材質。文は種の模様だけで決まるので、先に裏で組み立てておける（precompile.js）
+const bodyMat=(pat,U={})=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:VS,uniforms:U,depthTest:false,depthWrite:false,fragmentShader:COMMON+BODY_FN+pat+/*glsl*/`
   void main(){
     vec2 uv=vUv; H m=bodyAt(uv); vec2 S=sr(uv.x*uCols); float sn=S.x,s=sn*uL,r=S.y*uR; float a=PI-uThv,th=(uv.y-.5)*2.*PI;
     if(uMode==0){
@@ -104,20 +100,7 @@ export function bakeSnake(renderer,shape,quality=1){
       float rough=m.kind>8.?.75:mix(.52,.36,ss(0.,.4,m.e)); rough+=(h21(m.c+1.7)-.5)*.10;
       oC=vec4(n.xy*.5+.5,cav,rough);
     } }`});
-  U.uTexel.value.set(1/W,1/HH);
-  body.uniforms.uMode.value=0; const cB=run(renderer,body,W,HH,true); body.uniforms.uMode.value=1; const nB=run(renderer,body,W,HH,false);
-
-  // 頭部：表面の立体座標を作り、その上で鱗を評価
-  const pn=512,pd=new Float32Array(pn*pn*4);
-  for(let i=0;i<pn;i++){const t=headTofU(i/(pn-1));for(let j=0;j<pn;j++){const p=shape.point(t,(j/(pn-1)-.5)*2*Math.PI);pd.set([p[0],p[1],p[2],t],(j*pn+i)*4);}}
-  const tP=new THREE.DataTexture(pd,pn,pn,THREE.RGBAFormat,THREE.FloatType);tP.minFilter=tP.magFilter=THREE.LinearFilter;tP.needsUpdate=true;
-  const st=headSites(shape),N=st.length,sd=new Float32Array(N*2*4);
-  st.forEach((q,i)=>{sd.set([q.p[0],q.p[1],q.p[2],q.id],i*4);sd.set([q.k,q.rnd,0,0],(N+i)*4);});
-  const tS=new THREE.DataTexture(sd,N,2,THREE.RGBAFormat,THREE.FloatType);tS.needsUpdate=true;
-  const lipN=128,ld=new Float32Array(lipN*4); for(let i=0;i<lipN;i++) ld[i*4]=shape.lip(i/(lipN-1)*1.2); const tL=new THREE.DataTexture(ld,lipN,1,THREE.RGBAFormat,THREE.FloatType);tL.minFilter=tL.magFilter=THREE.LinearFilter;tL.needsUpdate=true;
-  const h=spec.head,eye=shape.eye;
-  Object.assign(U,{tPos:{value:tP},tSite:{value:tS},uN:{value:N},tLip:{value:tL},uLipEnd:{value:shape.lipEnd},uEye:{value:new THREE.Vector4(...eye.P,eye.R)},uNos:{value:new THREE.Vector4(...(shape.nostril||[9,9,9]),h.nostril?.r??.01)},uPits:{value:(h.pits||[]).concat(Array(12).fill(null)).slice(0,12).map(q=>q?new THREE.Vector4(...shape.base(q.t,q.ang*Math.PI/180),q.r):new THREE.Vector4(9,9,9,.01))},uHeadKeel:{value:h.keel??0},uGroove:{value:h.groove??1}});
-  const head=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:VS,uniforms:U,depthTest:false,depthWrite:false,fragmentShader:COMMON+/*glsl*/`
+const headMat=(pat,U={})=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:VS,uniforms:U,depthTest:false,depthWrite:false,fragmentShader:COMMON+/*glsl*/`
   uniform sampler2D tPos,tSite,tLip; uniform int uN; uniform float uLipEnd,uHeadKeel,uGroove; uniform vec4 uEye,uNos,uPits[12];
   `+pat+/*glsl*/`
   float lipY(float t){return texture(tLip,vec2(t/1.2,.5)).x;}
@@ -159,6 +142,27 @@ export function bakeSnake(renderer,shape,quality=1){
       float cav=(1.-.8*mo)*(1.-.85*no)*(1.-.8*pit)*mix(.45,1.,ss(0.,mix(.006,.010,small),c.bd));
       oC=vec4(n.xy*.5+.5,cav,mix(.55,mix(.34,.42,small),ss(0.,.012,c.bd))+(c.rnd-.5)*.06);
     } }`});
+export const snakeMats=spec=>[bodyMat(spec.glsl),headMat(spec.glsl)];
+export function bakeSnake(renderer,shape,quality=1){
+  const spec=shape.spec,U=uniformsFor(shape);
+  const maxT=Math.min(renderer.capabilities.maxTextureSize,16384);
+  const W=Math.min(maxT,Math.round(16384*quality)),HH=(spec.scale.rows>40?2048:1024)*(quality<.6?.5:1);
+  const pat=spec.glsl;
+  const body=bodyMat(pat,U);
+  U.uTexel.value.set(1/W,1/HH);
+  body.uniforms.uMode.value=0; const cB=run(renderer,body,W,HH,true); body.uniforms.uMode.value=1; const nB=run(renderer,body,W,HH,false);
+
+  // 頭部：表面の立体座標を作り、その上で鱗を評価
+  const pn=512,pd=new Float32Array(pn*pn*4);
+  for(let i=0;i<pn;i++){const t=headTofU(i/(pn-1));for(let j=0;j<pn;j++){const p=shape.point(t,(j/(pn-1)-.5)*2*Math.PI);pd.set([p[0],p[1],p[2],t],(j*pn+i)*4);}}
+  const tP=new THREE.DataTexture(pd,pn,pn,THREE.RGBAFormat,THREE.FloatType);tP.minFilter=tP.magFilter=THREE.LinearFilter;tP.needsUpdate=true;
+  const st=headSites(shape),N=st.length,sd=new Float32Array(N*2*4);
+  st.forEach((q,i)=>{sd.set([q.p[0],q.p[1],q.p[2],q.id],i*4);sd.set([q.k,q.rnd,0,0],(N+i)*4);});
+  const tS=new THREE.DataTexture(sd,N,2,THREE.RGBAFormat,THREE.FloatType);tS.needsUpdate=true;
+  const lipN=128,ld=new Float32Array(lipN*4); for(let i=0;i<lipN;i++) ld[i*4]=shape.lip(i/(lipN-1)*1.2); const tL=new THREE.DataTexture(ld,lipN,1,THREE.RGBAFormat,THREE.FloatType);tL.minFilter=tL.magFilter=THREE.LinearFilter;tL.needsUpdate=true;
+  const h=spec.head,eye=shape.eye;
+  Object.assign(U,{tPos:{value:tP},tSite:{value:tS},uN:{value:N},tLip:{value:tL},uLipEnd:{value:shape.lipEnd},uEye:{value:new THREE.Vector4(...eye.P,eye.R)},uNos:{value:new THREE.Vector4(...(shape.nostril||[9,9,9]),h.nostril?.r??.01)},uPits:{value:(h.pits||[]).concat(Array(12).fill(null)).slice(0,12).map(q=>q?new THREE.Vector4(...shape.base(q.t,q.ang*Math.PI/180),q.r):new THREE.Vector4(9,9,9,.01))},uHeadKeel:{value:h.keel??0},uGroove:{value:h.groove??1}});
+  const head=headMat(pat,U);
   const HW=quality<.6?1024:2048; U.uTexel.value.set(1/HW,1/HW);
   U.tH={value:null}; U.uMode.value=2; const hH=run(renderer,head,HW,HW,false,32,true); U.tH.value=hH.texture;
   U.uMode.value=0; const cH=run(renderer,head,HW,HW,true,4); U.uMode.value=1; const nH=run(renderer,head,HW,HW,false,4); hH.dispose();
